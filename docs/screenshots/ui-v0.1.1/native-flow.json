@@ -1,0 +1,81 @@
+{
+  "import": {
+    "source": "已选: ui-v011-samples\n已选择\n\nZ:\\project\\ImageTransformer\\.work\\ui-v011-samples",
+    "ruleMode": "按宽高比例检测",
+    "fontReady": "loaded"
+  },
+  "scan": {
+    "discovered": 5,
+    "ignoredEntries": 2,
+    "inspected": 5,
+    "noncompliant": 4,
+    "passed": 0,
+    "sourceIssues": 0,
+    "unreadable": 1
+  },
+  "plan": {
+    "consentRequired": true,
+    "text": "checklist\n任务作业范围统计\nexpand_more\n预计调整:\n3 张\n自动跳过:\n1 张\n无法读取:\n1 张"
+  },
+  "processing": {
+    "counts": {
+      "awaitingCommit": 0,
+      "cancelled": 0,
+      "failed": 0,
+      "partial": 0,
+      "queued": 0,
+      "running": 0,
+      "scope": 4,
+      "skipped": 1,
+      "succeeded": 3,
+      "unachievable": 0
+    },
+    "landscape": {
+      "actualFormat": "jpeg",
+      "bytes": 171212,
+      "extension": "jpg",
+      "hasAlpha": false,
+      "height": 800,
+      "orientation": 1,
+      "rawHeight": 800,
+      "rawWidth": 533,
+      "width": 533
+    }
+  },
+  "rules": {
+    "invalidNameFeedback": true,
+    "created": true,
+    "updated": true,
+    "deleted": true
+  },
+  "zip": {
+    "commit": "committed",
+    "counts": {
+      "awaitingCommit": 0,
+      "cancelled": 0,
+      "failed": 0,
+      "partial": 0,
+      "queued": 0,
+      "running": 0,
+      "scope": 1,
+      "skipped": 0,
+      "succeeded": 1,
+      "unachievable": 0
+    }
+  },
+  "window": {
+    "before": [
+      1280,
+      900
+    ],
+    "maximized": [
+      2560,
+      1400
+    ],
+    "restored": [
+      1280,
+      900
+    ],
+    "errors": []
+  }
+}

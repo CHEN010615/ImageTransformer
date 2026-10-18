@@ -375,7 +375,7 @@ interface ProcessingPlan {
 
 | 命令 | request | 成功返回 | 前置条件 / 行为 |
 | --- | --- | --- | --- |
-| choose_source | `{ kind: SourceKind }` | `{ source: SourceRef \| null }` | 无任务；打开对应系统选择器；取消返回 null |
+| choose_source | `{ kind: SourceKind | null }` | `{ source: SourceRef \| null }` | 无任务；kind 为 null 时打开图片 / ZIP 合并选择器并自动识别来源，其余打开对应系统选择器；取消返回 null |
 | register_dropped_sources | `{ paths: string[] }` | `{ source: SourceRef }` | 无任务；paths 必须恰好一项；后端识别类别 |
 | list_rules | `{}` | `{ schemaVersion: 1, storeRevision: number, rules: SavedRule[] }` | 文件不存在返回 revision=0 与空列表；文件坏了报错 |
 | save_rule | 见 7.1 | `{ storeRevision: number, savedRule: SavedRule }` | 串行校验及安全写入成功后才返回 |

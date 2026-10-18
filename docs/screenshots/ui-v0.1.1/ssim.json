@@ -1,0 +1,42 @@
+[
+  {
+    "screen": "light-1",
+    "full_ssim": 0.9166,
+    "content_ssim": 0.8784
+  },
+  {
+    "screen": "light-2",
+    "full_ssim": 0.8567,
+    "content_ssim": 0.7875
+  },
+  {
+    "screen": "light-3",
+    "full_ssim": 0.8891,
+    "content_ssim": 0.7655
+  },
+  {
+    "screen": "light-4",
+    "full_ssim": 0.9112,
+    "content_ssim": 0.8614
+  },
+  {
+    "screen": "dark-1",
+    "full_ssim": 0.9204,
+    "content_ssim": 0.8856
+  },
+  {
+    "screen": "dark-2",
+    "full_ssim": 0.844,
+    "content_ssim": 0.7827
+  },
+  {
+    "screen": "dark-3",
+    "full_ssim": 0.8765,
+    "content_ssim": 0.7511
+  },
+  {
+    "screen": "dark-4",
+    "full_ssim": 0.9092,
+    "content_ssim": 0.8616
+  }
+]

@@ -1,0 +1,589 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 1024,
+    "dpr": 2
+  },
+  "metric": "Mean bounding-box intersection-over-union of 4 major landmarks per page; NOT perceptual similarity",
+  "pages": [
+    {
+      "screen": "light-1",
+      "layoutIoU": 1,
+      "landmarks": [
+        {
+          "selector": ".import-heading",
+          "reference": [
+            204,
+            88,
+            872,
+            90
+          ],
+          "actual": [
+            204,
+            88,
+            872,
+            90
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".dropzone",
+          "reference": [
+            204,
+            202,
+            872,
+            228
+          ],
+          "actual": [
+            204,
+            202,
+            872,
+            228
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".source-chip",
+          "reference": [
+            204,
+            442,
+            872,
+            54
+          ],
+          "actual": [
+            204,
+            442,
+            872,
+            54
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".specification-panel",
+          "reference": [
+            204,
+            520,
+            872,
+            272
+          ],
+          "actual": [
+            204,
+            520,
+            872,
+            272
+          ],
+          "iou": 1
+        }
+      ]
+    },
+    {
+      "screen": "light-2",
+      "layoutIoU": 0.9996863237139273,
+      "landmarks": [
+        {
+          "selector": ".progress-rail",
+          "reference": [
+            140,
+            88,
+            1000,
+            38
+          ],
+          "actual": [
+            140,
+            88,
+            1000,
+            38
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".results-heading",
+          "reference": [
+            140,
+            150,
+            1000,
+            54
+          ],
+          "actual": [
+            140,
+            150,
+            1000,
+            54
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".metrics",
+          "reference": [
+            140,
+            220,
+            1000,
+            112
+          ],
+          "actual": [
+            140,
+            220,
+            1000,
+            112
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".results",
+          "reference": [
+            140,
+            426,
+            1000,
+            398
+          ],
+          "actual": [
+            140,
+            426,
+            1000,
+            398.5
+          ],
+          "iou": 0.998745294855709
+        }
+      ]
+    },
+    {
+      "screen": "light-3",
+      "layoutIoU": 1,
+      "landmarks": [
+        {
+          "selector": ".progress-rail",
+          "reference": [
+            256,
+            88,
+            768,
+            24
+          ],
+          "actual": [
+            256,
+            88,
+            768,
+            24
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".confirmation-panel",
+          "reference": [
+            256,
+            128,
+            768,
+            515
+          ],
+          "actual": [
+            256,
+            128,
+            768,
+            515
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".confirmation-cards",
+          "reference": [
+            281,
+            246.5,
+            718,
+            192.5
+          ],
+          "actual": [
+            281,
+            246.5,
+            718,
+            192.5
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".scope-summary",
+          "reference": [
+            281,
+            455,
+            718,
+            50
+          ],
+          "actual": [
+            281,
+            455,
+            718,
+            50
+          ],
+          "iou": 1
+        }
+      ]
+    },
+    {
+      "screen": "light-4",
+      "layoutIoU": 1,
+      "landmarks": [
+        {
+          "selector": ".progress-rail",
+          "reference": [
+            208,
+            88,
+            864,
+            50
+          ],
+          "actual": [
+            208,
+            88,
+            864,
+            50
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".completion-hero",
+          "reference": [
+            208,
+            162,
+            864,
+            224
+          ],
+          "actual": [
+            208,
+            162,
+            864,
+            224
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".metrics",
+          "reference": [
+            208,
+            410,
+            864,
+            98
+          ],
+          "actual": [
+            208,
+            410,
+            864,
+            98
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".audit-panel",
+          "reference": [
+            208,
+            532,
+            864,
+            240
+          ],
+          "actual": [
+            208,
+            532,
+            864,
+            240
+          ],
+          "iou": 1
+        }
+      ]
+    },
+    {
+      "screen": "dark-1",
+      "layoutIoU": 1,
+      "landmarks": [
+        {
+          "selector": ".import-heading",
+          "reference": [
+            204,
+            88,
+            872,
+            88
+          ],
+          "actual": [
+            204,
+            88,
+            872,
+            88
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".dropzone",
+          "reference": [
+            204,
+            200,
+            872,
+            224
+          ],
+          "actual": [
+            204,
+            200,
+            872,
+            224
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".source-chip",
+          "reference": [
+            204,
+            436,
+            872,
+            52
+          ],
+          "actual": [
+            204,
+            436,
+            872,
+            52
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".specification-panel",
+          "reference": [
+            204,
+            512,
+            872,
+            264
+          ],
+          "actual": [
+            204,
+            512,
+            872,
+            264
+          ],
+          "iou": 1
+        }
+      ]
+    },
+    {
+      "screen": "dark-2",
+      "layoutIoU": 0.9975772782367855,
+      "landmarks": [
+        {
+          "selector": ".progress-rail",
+          "reference": [
+            140,
+            88,
+            1000,
+            36
+          ],
+          "actual": [
+            140,
+            88,
+            1000,
+            36
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".results-heading",
+          "reference": [
+            140,
+            148,
+            1000,
+            54
+          ],
+          "actual": [
+            140,
+            148,
+            1000,
+            54
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".metrics",
+          "reference": [
+            140,
+            218,
+            1000,
+            108
+          ],
+          "actual": [
+            140,
+            218,
+            1000,
+            108.5
+          ],
+          "iou": 0.9953917050691244
+        },
+        {
+          "selector": ".results",
+          "reference": [
+            140,
+            418,
+            1000,
+            392
+          ],
+          "actual": [
+            140,
+            418.5,
+            1000,
+            393
+          ],
+          "iou": 0.9949174078780177
+        }
+      ]
+    },
+    {
+      "screen": "dark-3",
+      "layoutIoU": 1,
+      "landmarks": [
+        {
+          "selector": ".progress-rail",
+          "reference": [
+            256,
+            88,
+            768,
+            24
+          ],
+          "actual": [
+            256,
+            88,
+            768,
+            24
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".confirmation-panel",
+          "reference": [
+            256,
+            128,
+            768,
+            507
+          ],
+          "actual": [
+            256,
+            128,
+            768,
+            507
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".confirmation-cards",
+          "reference": [
+            280,
+            245.5,
+            720,
+            190.5
+          ],
+          "actual": [
+            280,
+            245.5,
+            720,
+            190.5
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".scope-summary",
+          "reference": [
+            280,
+            452,
+            720,
+            46
+          ],
+          "actual": [
+            280,
+            452,
+            720,
+            46
+          ],
+          "iou": 1
+        }
+      ]
+    },
+    {
+      "screen": "dark-4",
+      "layoutIoU": 1,
+      "landmarks": [
+        {
+          "selector": ".progress-rail",
+          "reference": [
+            208,
+            88,
+            864,
+            48
+          ],
+          "actual": [
+            208,
+            88,
+            864,
+            48
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".completion-hero",
+          "reference": [
+            208,
+            160,
+            864,
+            220
+          ],
+          "actual": [
+            208,
+            160,
+            864,
+            220
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".metrics",
+          "reference": [
+            208,
+            404,
+            864,
+            94
+          ],
+          "actual": [
+            208,
+            404,
+            864,
+            94
+          ],
+          "iou": 1
+        },
+        {
+          "selector": ".audit-panel",
+          "reference": [
+            208,
+            522,
+            864,
+            232
+          ],
+          "actual": [
+            208,
+            522,
+            864,
+            232
+          ],
+          "iou": 1
+        }
+      ]
+    }
+  ],
+  "viewports": [
+    [
+      960,
+      680
+    ],
+    [
+      1280,
+      900
+    ]
+  ],
+  "interactions": {
+    "customDimensions": true,
+    "ruleDialog": true,
+    "theme": true,
+    "confirmationGate": true,
+    "policyDetails": true,
+    "auditExpansion": true,
+    "fourSteps": true
+  }
+}

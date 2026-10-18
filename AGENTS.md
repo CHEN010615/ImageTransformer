@@ -40,3 +40,10 @@ In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the re
 
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
+
+## UI 还原与验收
+
+- UI 以 design/stitch/3808869450342199853 中用户指定的深浅两套 8 页为视觉依据。用户要求 90% 视觉还原，并已确认允许既定功能、文案和数据差异；不以每页完整截图 SSIM ≥ 0.90 作为硬性要求。
+- 页面重排须在模块完成后生成统一视口截图，逐页对照布局、字体、色彩、图标、控件状态和留白；不能只凭能运行判断 UI 完成。
+- 布局交并比和 SSIM 分开报告，不将主要面板的几何重合度冒充整体视觉相似度。不得修改原始设计截图或向生产代码加入假数据来抬高指标。
+- 保留真实错误、空状态、处理策略和数据安全提示；不能为了贴合原稿隐藏失败原因。视觉改动后的规则编辑、确认门槛、结果展开和新批次流程需要一并回归。

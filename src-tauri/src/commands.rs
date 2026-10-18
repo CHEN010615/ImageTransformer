@@ -46,7 +46,7 @@ pub struct JobRequest {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ChooseRequest {
-    pub kind: SourceKind,
+    pub kind: Option<SourceKind>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -134,11 +134,15 @@ pub async fn choose_source(
     tauri::async_runtime::spawn_blocking(move || {
         let dialog = app.dialog().file();
         let selected = match request.kind {
-            SourceKind::Directory => dialog.blocking_pick_folder(),
-            SourceKind::Zip => dialog
+            None => dialog
+                .add_filter("图片或 ZIP", &["jpg", "jpeg", "png", "bmp", "zip"])
+                .add_filter("所有文件", &["*"])
+                .blocking_pick_file(),
+            Some(SourceKind::Directory) => dialog.blocking_pick_folder(),
+            Some(SourceKind::Zip) => dialog
                 .add_filter("ZIP 压缩包", &["zip"])
                 .blocking_pick_file(),
-            SourceKind::File => dialog
+            Some(SourceKind::File) => dialog
                 .add_filter("图片", &["jpg", "jpeg", "png", "bmp"])
                 .add_filter("所有文件", &["*"])
                 .blocking_pick_file(),
@@ -149,7 +153,7 @@ pub async fn choose_source(
                 &shared,
                 file.into_path()
                     .map_err(|_| error("UNSUPPORTED_SOURCE", "只支持本地文件路径"))?,
-                Some(request.kind),
+                request.kind,
             )?),
         };
         Ok(json!({"source":source}))

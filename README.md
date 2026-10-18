@@ -4,7 +4,7 @@ Windows 10 及以上 x64 的本地图片批量检测与处理工具。使用 Rus
 
 ## 使用
 
-安装包：[ImageTransformer 0.1.0 x64](Z:/project/ImageTransformer/release/ImageTransformer_0.1.0_x64-setup.exe)（约 209 MiB，包含 WebView2 离线安装组件）。
+安装包：[ImageTransformer 0.1.1 x64](Z:/project/ImageTransformer/release/ImageTransformer_0.1.1_x64-setup.exe)（约 209.43 MiB，包含 WebView2 离线安装组件）。
 
 1. 选择或拖入一张图片、目录或普通 ZIP。
 2. 设置大小范围、宽高比例 / 精确像素、允许格式；可保存规则。
@@ -18,6 +18,12 @@ Windows 10 及以上 x64 的本地图片批量检测与处理工具。使用 Rus
 - 低于文件大小下限的图片整张跳过。尺寸与体积同时达标才写入；JPEG 最低质量 50，最多 5 次候选编码。
 - 已允许的实际格式保持不变；需要转换时使用第一种允许格式。透明转 JPEG/BMP 使用白底。
 - 覆盖前生成临时结果并复检；目标重名时跳过，未达标不覆盖。转换后旧文件删除失败会明确显示“新旧文件并存”。
+
+## UI 还原
+
+深浅两套共 8 页已按用户指定的 Stitch 稿重做。验收允许既定功能、文案和真实数据差异；主要区域布局 IoU 为 99.76%～100%，该指标不代表整体视觉相似度。
+
+[八页并排 / 叠加对照](Z:/project/ImageTransformer/docs/ui-comparison.html) · [视觉及真实桌面验收记录](Z:/project/ImageTransformer/docs/ui-restoration.md)
 
 ## 第一版边界
 
@@ -66,4 +72,4 @@ cargo run --manifest-path src-tauri/Cargo.toml --example generate_samples -- .wo
 
 [需求定稿](Z:/project/ImageTransformer/docs/requirements.md) · [实施计划](Z:/project/ImageTransformer/docs/implementation-plan.md) · [实测报告](Z:/project/ImageTransformer/docs/validation.md) · [开发记录](Z:/project/ImageTransformer/docs/development-log.md)
 
-![处理完成页](Z:/project/ImageTransformer/docs/screenshots/step4-dark.png)
+![处理完成页](Z:/project/ImageTransformer/docs/screenshots/ui-v0.1.1/native-4-dark.png)

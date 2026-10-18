@@ -1,55 +1,370 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { api, desktop } from "./lib/api";
-import type { JobEvent, JobSnapshot, ProcessingPlan, ResultPage, ResultQuery, RuleStore, SourceIssue, SourceKind, SourceRef } from "./lib/contracts";
-import { draftOf, errorMessage, formatName, initialRule, newer, phaseName, ruleOf } from "./lib/ui";
-import { RuleEditor } from "./features/RuleEditor";
-import { ResultTable } from "./features/ResultTable";
-const baseQuery:ResultQuery={offset:0,limit:200,inspection:"all",processing:"all",search:"",expectedRevision:null};
-const titles=["导入与规则","检测结果","处理确认","处理完成"];
-const subtitles=["选择图片来源，设置一次规则，批量完成检测。","先查看每张图片的结果，再处理不合格项。","请确认处理范围及覆盖原文件的影响。","查看本次处理结果与无法达标的原因。"];
-export default function App(){
- const [step,setStep]=useState(0),[source,setSource]=useState<SourceRef|null>(null),[draft,setDraft]=useState(()=>draftOf(initialRule));
- const [store,setStore]=useState<RuleStore|null>(null),[selected,setSelected]=useState(""),[name,setName]=useState("");
- const [job,setJob]=useState<JobSnapshot|null>(null),[plan,setPlan]=useState<ProcessingPlan|null>(null),[confirmed,setConfirmed]=useState(false);
- const [page,setPage]=useState<ResultPage|null>(null),[query,setQuery]=useState<ResultQuery>(baseQuery),[issues,setIssues]=useState<SourceIssue[]>([]);
- const [recovering,setRecovering]=useState(false);const [busy,setBusy]=useState(false),[loading,setLoading]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[dragging,setDragging]=useState(false);
- const [theme,setTheme]=useState<"light"|"dark">(()=>matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
- const retired=useRef(new Set<string>()); const current=useRef<JobSnapshot|null>(null),mounted=useRef(true),guard=useRef(false),pageTicket=useRef(0),stepRef=useRef(step),busyRef=useRef(busy);
- stepRef.current=step;busyRef.current=busy;
- const active=job&&!job.canRelease;
- const accept=useCallback((next:JobSnapshot)=>{if(!mounted.current||retired.current.has(next.jobId))return;const old=current.current;if(!newer(old,next))return;current.current=next;setJob(next);if(next.terminalError)setError(next.terminalError.message);},[]);
- const onEvent=useCallback((event:JobEvent)=>{accept(event.snapshot);},[accept]);
- const run=useCallback(async(action:()=>Promise<void>)=>{if(guard.current)return;guard.current=true;setBusy(true);setError("");setNotice("");try{await action();}catch(e){if(mounted.current)setError(errorMessage(e));}finally{guard.current=false;if(mounted.current)setBusy(false);}},[]);
- useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
- useEffect(()=>{mounted.current=true;if(desktop){void Promise.allSettled([api.listRules(),api.current()]).then(([rules,result])=>{if(!mounted.current)return;if(rules.status==="fulfilled")setStore(rules.value);else setError(errorMessage(rules.reason));if(result.status==="fulfilled"&&result.value.job){accept(result.value.job);setRecovering(!result.value.job.canRelease);setSource(result.value.job.source);setDraft(draftOf(result.value.job.ruleSnapshot));setStep(result.value.job.processing?3:1);}else if(result.status==="rejected")setError(errorMessage(result.reason));});}
- return()=>{mounted.current=false;};},[accept]);
- useEffect(()=>{if(!desktop)return;let dispose:(()=>void)|undefined;let stopped=false;void getCurrentWebview().onDragDropEvent(event=>{if(event.payload.type==="over")setDragging(true);else setDragging(false);if(event.payload.type==="drop"&&stepRef.current===0&&!current.current&&!busyRef.current){void run(async()=>{const result=await api.drop(event.payload.type==="drop"?event.payload.paths:[]);setSource(result.source);});}}).then(f=>{if(stopped)f();else dispose=f;}).catch(e=>setError(errorMessage(e)));return()=>{stopped=true;dispose?.();};},[run]);
- useEffect(()=>{if(!job||step===0)return;const id=job.jobId,ticket=++pageTicket.current;const timer=setTimeout(()=>{setLoading(true);void api.page(id,query).then(result=>{if(mounted.current&&ticket===pageTicket.current&&current.current?.jobId===id)setPage(result);}).catch(e=>{if(ticket===pageTicket.current)setError(errorMessage(e));}).finally(()=>{if(mounted.current&&ticket===pageTicket.current)setLoading(false);});},40);return()=>clearTimeout(timer);},[job?.jobId,job?.resultsRevision,query,step]);
- useEffect(()=>{if(!job||!job.scan.sourceIssues){setIssues([]);return;}const id=job.jobId;void api.issues(id).then(result=>{if(mounted.current&&current.current?.jobId===id)setIssues(result.items);}).catch(e=>setError(errorMessage(e)));},[job?.jobId,job?.issuesRevision,job?.scan.sourceIssues]);
- useEffect(()=>{if(!recovering||!job)return;if(job.canRelease){setRecovering(false);return;}const timer=setTimeout(()=>{void api.snapshot(job.jobId).then(accept).catch(e=>{setError(errorMessage(e));setRecovering(false);});},500);return()=>clearTimeout(timer);},[recovering,job,accept]);
- const choose=(kind:SourceKind)=>void run(async()=>{const result=await api.choose(kind);if(result.source)setSource(result.source);});
- const selectRule=(id:string)=>{setSelected(id);const saved=store?.rules.find(r=>r.id===id);if(saved){setDraft(draftOf(saved.rule));setName(saved.name);}};
- const saveRule=(update:boolean)=>void run(async()=>{if(!store)return;const rule=ruleOf(draft),old=store.rules.find(r=>r.id===selected);const result=await api.saveRule(update&&old?{mode:"update",ruleId:old.id,expectedRevision:old.revision,expectedStoreRevision:store.storeRevision,name,rule}:{mode:"create",expectedStoreRevision:store.storeRevision,name,rule});setStore(await api.listRules());setSelected(result.savedRule.id);setName(result.savedRule.name);setNotice("检测规则已保存。");});
- const deleteRule=()=>void run(async()=>{const saved=store?.rules.find(r=>r.id===selected);if(!store||!saved)return;await api.deleteRule(saved.id,saved.revision,store.storeRevision);setStore(await api.listRules());setSelected("");setName("");setNotice("规则已删除。");});
- const scan=()=>void run(async()=>{if(!source)return;const rule=ruleOf(draft);setPage(null);setPlan(null);setQuery(baseQuery);setStep(1);try{const result=await api.scan(source.sourceId,rule,onEvent);accept(await api.snapshot(result.jobId));}catch(e){if(!current.current)setStep(0);throw e;}});
- const prepare=()=>void run(async()=>{if(!job)return;const result=await api.prepare(job.jobId);setPlan(result);setConfirmed(false);accept(await api.snapshot(job.jobId));setStep(2);});
- const process=()=>void run(async()=>{if(!job||!plan?.planId||!confirmed)return;await api.process(job.jobId,plan.planId,onEvent);accept(await api.snapshot(job.jobId));setStep(3);setQuery(baseQuery);});
- const cancel=()=>{if(!job)return;void api.cancel(job.jobId).then(()=>api.snapshot(job.jobId)).then(accept).catch(e=>setError(errorMessage(e)));};
- const reset=()=>void run(async()=>{if(job){await api.release(job.jobId);retired.current.add(job.jobId);}setSource(null);++pageTicket.current;current.current=null;setJob(null);setPlan(null);setPage(null);setIssues([]);setConfirmed(false);setQuery(baseQuery);setStep(0);setLoading(false);});
- const processing=job?.processing;
- const settled=processing?processing.succeeded+processing.failed+processing.unachievable+processing.skipped+processing.cancelled+processing.partial:0;
- return <div className="app"><header className="topbar"><div className="brand"><span className="brand-mark">▧</span><div>ImageTransformer<small>图片批量处理工具</small></div></div><nav aria-label="操作步骤">{titles.map((title,i)=><button key={title} aria-current={step===i?"step":undefined} className={step===i?"step current":"step"} disabled={i!==step&&!(i===1&&step===2&&!busy)} onClick={()=>setStep(i)}><b>{i+1}</b><span>{title}</span></button>)}</nav><button className="theme" aria-label={theme==="light"?"切换深色主题":"切换浅色主题"} onClick={()=>setTheme(theme==="light"?"dark":"light")}>{theme==="light"?"◐":"☀"}</button></header>
- <main><div className="page-title"><div><p className="eyebrow">STEP 0{step+1}</p><h1>{step===3&&active?"正在处理图片":titles[step]}</h1><p>{subtitles[step]}</p></div><span className="version">Windows · v0.1.0</span></div>
- {!desktop&&<div className="banner">当前为界面预览。选择本地文件、检测和处理请在桌面软件中操作。</div>}
- {error&&<div className="banner error" role="alert"><span>{error}</span><button onClick={()=>setError("")} aria-label="关闭错误提示">×</button></div>}
- {notice&&<div className="banner success" role="status">{notice}</div>}
- {step===0&&<><section className={"dropzone "+(dragging?"dragging":"")}><span className="upload-symbol">↑</span><h2>{source?source.displayName:"拖入文件，开始批量检测"}</h2><p className="source-path">{source?source.displayPath:"支持单张图片、文件夹或 ZIP 压缩包，自动遍历子目录"}</p><div className="actions"><button disabled={!desktop||busy} onClick={()=>choose("file")}>选择图片</button><button disabled={!desktop||busy} onClick={()=>choose("directory")}>选择文件夹</button><button disabled={!desktop||busy} onClick={()=>choose("zip")}>选择 ZIP</button></div><small>JPG / JPEG · PNG · BMP</small></section><RuleEditor draft={draft} onChange={setDraft} disabled={busy||!desktop} store={store} selected={selected} onSelect={selectRule} name={name} onName={setName} onSave={saveRule} onDelete={deleteRule}/><div className="footer-actions"><span>检测不会修改任何图片。</span><button className="primary" disabled={!desktop||!source||busy} onClick={scan}>开始检测 <span>→</span></button></div></>}
- {job&&step!==0&&<div className="source-line"><span>{job.source.kind==="zip"?"ZIP 压缩包":job.source.kind==="directory"?"文件夹":"单张图片"}</span><strong title={job.source.displayPath}>{job.source.displayPath}</strong></div>}
- {job&&step===1&&<><div className="stats"><Stat label="已检测图片" value={job.scan.inspected}/><Stat label="通过" value={job.scan.passed} tone="good"/><Stat label="不通过" value={job.scan.noncompliant} tone="bad"/><Stat label="无法处理" value={job.scan.unreadable}/></div>{active&&<div className="activity" role="status"><span className="spinner"/>{phaseName[job.phase]??"正在执行"} · 已发现 {job.scan.discovered} 张图片</div>}{job.scanCoverage!=="complete"&&job.state!=="scanning"&&<div className="banner">部分路径未完成检测。取消或失败的任务需重新检测；详情见下方提示。</div>}<ResultTable page={page} query={query} onQuery={setQuery} processing={false} loading={loading}/><div className="footer-actions"><span>非图片文件已忽略 {job.scan.ignoredEntries} 项</span><div className="actions">{job.canCancel&&<button disabled={!job.canCancel} onClick={cancel}>取消检测</button>}{job.canRelease&&<button disabled={busy} onClick={reset}>重新选择</button>}<button className="primary" disabled={busy||!job.canPrepare||!job.scan.noncompliant} onClick={prepare}>{job.state==="preparing"?"准备中…":"处理不合格图片 →"}</button></div></div></>}
- {job&&step===2&&plan&&<><div className="stats"><Stat label="不合格图片" value={plan.scopeCount}/><Stat label="可以尝试修正" value={plan.eligibleCount}/><Stat label="直接跳过" value={plan.skippedCount}/></div><section className="card confirmation"><div className="warning-icon">!</div><h2>处理后将覆盖原文件</h2><p>操作不能在软件中撤销，请确认已保留需要的备份。</p><ul><li>尺寸通过拉伸调整，可能使图片变形；不裁剪，不补边。</li><li>需要转换格式时，默认使用第一种允许格式：<strong>{formatName[plan.defaultTargetFormat]}</strong>。共 {plan.conversionCount} 张需转换。</li><li>转为不支持透明的格式时，透明区域填充白色。预计 {plan.whiteCompositeCount} 张。</li><li>尺寸与体积一起处理；JPEG 最低质量 50，每张最多尝试 5 次。只有再次检测达标才覆盖。</li><li>低于体积下限或无法满足比例模式最小尺寸的图片直接跳过。</li>{job.source.kind==="zip"&&<li>ZIP 会整体重建并验证，然后覆盖原压缩包；未修改的文件会保留。</li>}</ul>{plan.skipReasons.map(r=><p className="hint" key={r.code}>跳过 {r.count} 张：{r.code==="BELOW_MIN_NOT_FIXABLE"?"低于文件大小下限":r.code==="MIN_DIMENSIONS_NOT_FIXABLE"?"无法在原图范围内满足最小尺寸":r.code}</p>)}{plan.blockingProblems.map((p,i)=><div className="banner error" key={i}>{p.message}</div>)}<label className="confirm-check"><input type="checkbox" checked={confirmed} disabled={!plan.planId||busy} onChange={e=>setConfirmed(e.target.checked)}/><span>我已了解拉伸、默认转换格式和覆盖原文件的影响</span></label></section><div className="footer-actions"><button disabled={busy} onClick={()=>setStep(1)}>← 返回检测结果</button><button className="primary danger" disabled={busy||!confirmed||!plan.planId} onClick={process}>确认并开始处理</button></div></>}
- {job&&step===3&&processing&&<><div className="stats"><Stat label="已达标并覆盖" value={processing.succeeded} tone="good"/><Stat label="无法达标 / 已跳过" value={processing.unachievable+processing.skipped}/><Stat label="失败 / 新旧并存" value={processing.failed+processing.partial} tone="bad"/><Stat label="已取消" value={processing.cancelled}/></div><section className="card progress-card"><div><strong>{active?(phaseName[job.phase]??"处理中"):job.state==="cancelled"?"处理已取消":job.state==="failed"?"任务结束，存在错误":"处理结束"}</strong><span>{settled} / {processing.scope}</span></div><progress value={settled} max={Math.max(1,processing.scope)} aria-label="图片处理进度"/><p className="hint">{active?"正在逐张验证输出，只有达标图片才会写入。":"原始检测信息保留在本次任务中；重新开始后不保存历史。"}{job.sourceCommit==="committed"&&" ZIP 已写回。"}</p></section><ResultTable page={page} query={query} onQuery={setQuery} processing loading={loading}/><div className="footer-actions"><span>未达标、跳过或取消的图片保留原文件；新旧并存项请按提示检查。</span>{job.canCancel?<button disabled={!job.canCancel} onClick={cancel}>取消后续处理</button>:<button className="primary" disabled={busy||!job.canRelease} onClick={reset}>开始新的检测 →</button>}</div></>}
- {issues.length>0&&step!==0&&<details className="card source-issues"><summary>来源提示 · {job?.scan.sourceIssues} 项</summary>{issues.map(issue=><p key={issue.issueId}><strong>{issue.displayPath}</strong><br/>{issue.problem.message}</p>)}{(job?.scan.sourceIssues??0)>issues.length&&<p>仅展示前 {issues.length} 项。</p>}</details>}
- </main><footer className="app-footer"><span>本地处理 · 图片不上传</span><span>JPG / JPEG、PNG、BMP · ZIP</span></footer></div>;
+import type {
+  JobEvent,
+  JobSnapshot,
+  ProcessingPlan,
+  ResultPage,
+  ResultQuery,
+  RuleStore,
+  SourceIssue,
+  SourceKind,
+  SourceRef,
+} from "./lib/contracts";
+import { draftOf, errorMessage, initialRule, newer, ruleOf } from "./lib/ui";
+import { Workspace } from "./features/Workspace";
+const baseQuery: ResultQuery = {
+  offset: 0,
+  limit: 200,
+  inspection: "all",
+  processing: "all",
+  search: "",
+  expectedRevision: null,
+};
+export default function App() {
+  const [step, setStep] = useState(0),
+    [source, setSource] = useState<SourceRef | null>(null),
+    [draft, setDraft] = useState(() => draftOf(initialRule));
+  const [store, setStore] = useState<RuleStore | null>(null),
+    [selected, setSelected] = useState(""),
+    [name, setName] = useState("");
+  const [job, setJob] = useState<JobSnapshot | null>(null),
+    [plan, setPlan] = useState<ProcessingPlan | null>(null),
+    [confirmed, setConfirmed] = useState(false);
+  const [page, setPage] = useState<ResultPage | null>(null),
+    [query, setQuery] = useState<ResultQuery>(baseQuery),
+    [issues, setIssues] = useState<SourceIssue[]>([]);
+  const [recovering, setRecovering] = useState(false);
+  const [busy, setBusy] = useState(false),
+    [loading, setLoading] = useState(false),
+    [error, setError] = useState(""),
+    [notice, setNotice] = useState(""),
+    [dragging, setDragging] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+  );
+  const retired = useRef(new Set<string>());
+  const current = useRef<JobSnapshot | null>(null),
+    mounted = useRef(true),
+    guard = useRef(false),
+    pageTicket = useRef(0),
+    stepRef = useRef(step),
+    busyRef = useRef(busy);
+  stepRef.current = step;
+  busyRef.current = busy;
+  const accept = useCallback((next: JobSnapshot) => {
+    if (!mounted.current || retired.current.has(next.jobId)) return;
+    const old = current.current;
+    if (!newer(old, next)) return;
+    current.current = next;
+    setJob(next);
+    if (next.terminalError) setError(next.terminalError.message);
+  }, []);
+  const onEvent = useCallback(
+    (event: JobEvent) => {
+      accept(event.snapshot);
+    },
+    [accept],
+  );
+  const run = useCallback(async (action: () => Promise<void>) => {
+    if (guard.current) return;
+    guard.current = true;
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      await action();
+    } catch (e) {
+      if (mounted.current) setError(errorMessage(e));
+    } finally {
+      guard.current = false;
+      if (mounted.current) setBusy(false);
+    }
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+  useEffect(() => {
+    mounted.current = true;
+    if (desktop) {
+      void Promise.allSettled([api.listRules(), api.current()]).then(
+        ([rules, result]) => {
+          if (!mounted.current) return;
+          if (rules.status === "fulfilled") setStore(rules.value);
+          else setError(errorMessage(rules.reason));
+          if (result.status === "fulfilled" && result.value.job) {
+            accept(result.value.job);
+            setRecovering(!result.value.job.canRelease);
+            setSource(result.value.job.source);
+            setDraft(draftOf(result.value.job.ruleSnapshot));
+            setStep(result.value.job.processing ? 3 : 1);
+          } else if (result.status === "rejected")
+            setError(errorMessage(result.reason));
+        },
+      );
+    }
+    return () => {
+      mounted.current = false;
+    };
+  }, [accept]);
+  useEffect(() => {
+    if (!desktop) return;
+    let dispose: (() => void) | undefined;
+    let stopped = false;
+    void getCurrentWebview()
+      .onDragDropEvent((event) => {
+        if (event.payload.type === "over") setDragging(true);
+        else setDragging(false);
+        if (
+          event.payload.type === "drop" &&
+          stepRef.current === 0 &&
+          !current.current &&
+          !busyRef.current
+        ) {
+          void run(async () => {
+            const result = await api.drop(
+              event.payload.type === "drop" ? event.payload.paths : [],
+            );
+            setSource(result.source);
+          });
+        }
+      })
+      .then((f) => {
+        if (stopped) f();
+        else dispose = f;
+      })
+      .catch((e) => setError(errorMessage(e)));
+    return () => {
+      stopped = true;
+      dispose?.();
+    };
+  }, [run]);
+  useEffect(() => {
+    if (!job || step === 0) return;
+    const id = job.jobId,
+      ticket = ++pageTicket.current;
+    const timer = setTimeout(() => {
+      setLoading(true);
+      void api
+        .page(id, query)
+        .then((result) => {
+          if (
+            mounted.current &&
+            ticket === pageTicket.current &&
+            current.current?.jobId === id
+          )
+            setPage(result);
+        })
+        .catch((e) => {
+          if (ticket === pageTicket.current) setError(errorMessage(e));
+        })
+        .finally(() => {
+          if (mounted.current && ticket === pageTicket.current)
+            setLoading(false);
+        });
+    }, 40);
+    return () => clearTimeout(timer);
+  }, [job?.jobId, job?.resultsRevision, query, step]);
+  useEffect(() => {
+    if (!job || !job.scan.sourceIssues) {
+      setIssues([]);
+      return;
+    }
+    const id = job.jobId;
+    void api
+      .issues(id)
+      .then((result) => {
+        if (mounted.current && current.current?.jobId === id)
+          setIssues(result.items);
+      })
+      .catch((e) => setError(errorMessage(e)));
+  }, [job?.jobId, job?.issuesRevision, job?.scan.sourceIssues]);
+  useEffect(() => {
+    if (!recovering || !job) return;
+    if (job.canRelease) {
+      setRecovering(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      void api
+        .snapshot(job.jobId)
+        .then(accept)
+        .catch((e) => {
+          setError(errorMessage(e));
+          setRecovering(false);
+        });
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [recovering, job, accept]);
+  const choose = (kind: SourceKind | null) =>
+    void run(async () => {
+      const result = await api.choose(kind);
+      if (result.source) setSource(result.source);
+    });
+  const selectRule = (id: string) => {
+    setSelected(id);
+    const saved = store?.rules.find((r) => r.id === id);
+    if (saved) {
+      setDraft(draftOf(saved.rule));
+      setName(saved.name);
+    }
+  };
+  const saveRule = (update: boolean) =>
+    void run(async () => {
+      if (!store) return;
+      const rule = ruleOf(draft),
+        old = store.rules.find((r) => r.id === selected);
+      const result = await api.saveRule(
+        update && old
+          ? {
+              mode: "update",
+              ruleId: old.id,
+              expectedRevision: old.revision,
+              expectedStoreRevision: store.storeRevision,
+              name,
+              rule,
+            }
+          : {
+              mode: "create",
+              expectedStoreRevision: store.storeRevision,
+              name,
+              rule,
+            },
+      );
+      setStore(await api.listRules());
+      setSelected(result.savedRule.id);
+      setName(result.savedRule.name);
+      setNotice("检测规则已保存。");
+    });
+  const deleteRule = () =>
+    void run(async () => {
+      const saved = store?.rules.find((r) => r.id === selected);
+      if (!store || !saved) return;
+      await api.deleteRule(saved.id, saved.revision, store.storeRevision);
+      setStore(await api.listRules());
+      setSelected("");
+      setName("");
+      setNotice("规则已删除。");
+    });
+  const scan = () =>
+    void run(async () => {
+      if (!source) return;
+      const rule = ruleOf(draft);
+      setPage(null);
+      setPlan(null);
+      setQuery(baseQuery);
+      setStep(1);
+      try {
+        const result = await api.scan(source.sourceId, rule, onEvent);
+        accept(await api.snapshot(result.jobId));
+      } catch (e) {
+        if (!current.current) setStep(0);
+        throw e;
+      }
+    });
+  const prepare = () =>
+    void run(async () => {
+      if (!job) return;
+      const result = await api.prepare(job.jobId);
+      setPlan(result);
+      setConfirmed(false);
+      accept(await api.snapshot(job.jobId));
+      setStep(2);
+    });
+  const process = () =>
+    void run(async () => {
+      if (!job || !plan?.planId || !confirmed) return;
+      await api.process(job.jobId, plan.planId, onEvent);
+      accept(await api.snapshot(job.jobId));
+      setStep(3);
+      setQuery(baseQuery);
+    });
+  const cancel = () => {
+    if (!job) return;
+    void api
+      .cancel(job.jobId)
+      .then(() => api.snapshot(job.jobId))
+      .then(accept)
+      .catch((e) => setError(errorMessage(e)));
+  };
+  const reset = () =>
+    void run(async () => {
+      if (job) {
+        await api.release(job.jobId);
+        retired.current.add(job.jobId);
+      }
+      setSource(null);
+      ++pageTicket.current;
+      current.current = null;
+      setJob(null);
+      setPlan(null);
+      setPage(null);
+      setIssues([]);
+      setConfirmed(false);
+      setQuery(baseQuery);
+      setStep(0);
+      setLoading(false);
+    });
+  const windowAction = (action: "close" | "minimize" | "maximize") => {
+    if (!desktop) return;
+    const window = getCurrentWindow();
+    void (
+      action === "close"
+        ? window.close()
+        : action === "minimize"
+          ? window.minimize()
+          : window.toggleMaximize()
+    ).catch((e) => setError(errorMessage(e)));
+  };
+  return (
+    <Workspace
+      {...{
+        step,
+        source,
+        draft,
+        store,
+        selected,
+        name,
+        job,
+        plan,
+        confirmed,
+        page,
+        query,
+        issues,
+        busy,
+        loading,
+        error,
+        notice,
+        dragging,
+        theme,
+      }}
+      native={desktop}
+      {...{
+        setStep,
+        setDraft,
+        setName,
+        setConfirmed,
+        setQuery,
+        setTheme,
+        choose,
+        selectRule,
+        saveRule,
+        deleteRule,
+        scan,
+        prepare,
+        process,
+        cancel,
+        reset,
+        windowAction,
+      }}
+      clearError={() => setError("")}
+      resetRule={() => {
+        setDraft(draftOf(initialRule));
+        setSelected("");
+        setName("");
+      }}
+    />
+  );
 }
-function Stat({label,value,tone=""}:{label:string;value:number;tone?:string}){return <div className={"card stat "+tone}><span>{label}</span><strong>{value}</strong></div>;}
