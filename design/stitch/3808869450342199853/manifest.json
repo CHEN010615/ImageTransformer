@@ -1,0 +1,193 @@
+{
+  "project": {
+    "id": "3808869450342199853",
+    "title": "Image Transformer UI UX Prototype Design"
+  },
+  "retrievedDate": "2026-10-18",
+  "screens": [
+    {
+      "id": "fe611d5756304c55a2cbc4a1b1cd691e",
+      "title": "Step 1: 导入与规则 (极简版)",
+      "variant": "minimal",
+      "step": 1,
+      "width": "2560",
+      "height": "2048",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzAwMDY1ZTE5YThkMmJjZDcwMWVlN2U0OTdhMGM5Y2YxEgsSBxDiiIKFoAYYAZIBIwoKcHJvamVjdF9pZBIVQhMzODA4ODY5NDUwMzQyMTk5ODUz&filename=&opi=89354086",
+      "screenshotUrl": "https://lh3.googleusercontent.com/aida/AEtjO1Wg10OxchfmjEbz-OSc9UpXDbgn66plfI6bgFxVQFBz-5ncdmG-6QtC8m540DX7i2HKIh3GFA546h15-RYeHf-OnHCk7RraT2r4NVdCB_STPfIFoynEzGtFkGWcG-YCvDQefsch7busfN4-O2yZgtWBqpQ8U1bNMrWDELR88Mm682nBc5Z1aBhT6zHK1H_85U57h2UJ6NOe0qpYZDozXlQlVO2zxN58C5_wBTIUIFDQzoEl9FA0ji7AGA",
+      "directory": "minimal/step-1-fe611d5756304c55a2cbc4a1b1cd691e",
+      "localArtifacts": {
+        "htmlFile": "minimal/step-1-fe611d5756304c55a2cbc4a1b1cd691e/screen.html",
+        "screenshotFile": "minimal/step-1-fe611d5756304c55a2cbc4a1b1cd691e/screenshot.jpg",
+        "screenshotRequestUrl": "https://lh3.googleusercontent.com/aida/AEtjO1Wg10OxchfmjEbz-OSc9UpXDbgn66plfI6bgFxVQFBz-5ncdmG-6QtC8m540DX7i2HKIh3GFA546h15-RYeHf-OnHCk7RraT2r4NVdCB_STPfIFoynEzGtFkGWcG-YCvDQefsch7busfN4-O2yZgtWBqpQ8U1bNMrWDELR88Mm682nBc5Z1aBhT6zHK1H_85U57h2UJ6NOe0qpYZDozXlQlVO2zxN58C5_wBTIUIFDQzoEl9FA0ji7AGA=s0",
+        "htmlBytes": 23015,
+        "screenshotBytes": 192523,
+        "htmlSha256": "951B0ABFA16AF560F65340D32CD5F89DC58B2FA772B5787B3BBA5B47AC1A9420",
+        "screenshotSha256": "37E6DFF44EC8B847E61ADF7708E3E5814181D5CB3A300C52593FFE8AC3DE8E66",
+        "verifiedWidth": 2560,
+        "verifiedHeight": 2048,
+        "screenshotFormat": "JPEG"
+      }
+    },
+    {
+      "id": "ecaf6d5f54214ce49d13248971a583ff",
+      "title": "Step 3: 处理确认 (极简版)",
+      "variant": "minimal",
+      "step": 3,
+      "width": "2560",
+      "height": "2048",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzAwMDY1ZTE5YThlMWQxNDYwMDMwMjA0ZmY2Mzk2NzQ2EgsSBxDiiIKFoAYYAZIBIwoKcHJvamVjdF9pZBIVQhMzODA4ODY5NDUwMzQyMTk5ODUz&filename=&opi=89354086",
+      "screenshotUrl": "https://lh3.googleusercontent.com/aida/AEtjO1X6f3x5M23ODdCRiWfAct2z9qyW96rVZT6y5QbhNqHsIQ3eKj-MkJMQ1j7KGaq9Swzwbnvn_cC__LFjo8f6-4dXlgnjdUltVqN6CjGkHG4tfUHC0qBSivkP2g6ViNiVX61auV0PLI31KRQSpNxqX20K5ZWyaxxCRl0hh37HCdH1hbMPseuJR8jYY2QCsL5KPCOAzILoKWnh_i6hGjeF3iLy6bz2DnPr02LTeQ22SVHiJkff5CR9fEQHhDc",
+      "directory": "minimal/step-3-ecaf6d5f54214ce49d13248971a583ff",
+      "localArtifacts": {
+        "htmlFile": "minimal/step-3-ecaf6d5f54214ce49d13248971a583ff/screen.html",
+        "screenshotFile": "minimal/step-3-ecaf6d5f54214ce49d13248971a583ff/screenshot.jpg",
+        "screenshotRequestUrl": "https://lh3.googleusercontent.com/aida/AEtjO1X6f3x5M23ODdCRiWfAct2z9qyW96rVZT6y5QbhNqHsIQ3eKj-MkJMQ1j7KGaq9Swzwbnvn_cC__LFjo8f6-4dXlgnjdUltVqN6CjGkHG4tfUHC0qBSivkP2g6ViNiVX61auV0PLI31KRQSpNxqX20K5ZWyaxxCRl0hh37HCdH1hbMPseuJR8jYY2QCsL5KPCOAzILoKWnh_i6hGjeF3iLy6bz2DnPr02LTeQ22SVHiJkff5CR9fEQHhDc=s0",
+        "htmlBytes": 23031,
+        "screenshotBytes": 209449,
+        "htmlSha256": "E354F10A8DC012847C0AFBBA0B4CF9A05778E1578D9DF8CADBA0A58C6E0F6D0B",
+        "screenshotSha256": "5F12E15BCD96928B8BB3BE41F7C8F4475CA7742EF44BE4593AACBE4E23077D87",
+        "verifiedWidth": 2560,
+        "verifiedHeight": 2048,
+        "screenshotFormat": "JPEG"
+      }
+    },
+    {
+      "id": "1ea557bbf88b42c0ba15e761d59243df",
+      "title": "Step 4: 处理完成 (极简版)",
+      "variant": "minimal",
+      "step": 4,
+      "width": "2560",
+      "height": "2048",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzAwMDY1ZTE5YTk1YmI5N2QwN2M0YzJlNTFiMWUyNzI0EgsSBxDiiIKFoAYYAZIBIwoKcHJvamVjdF9pZBIVQhMzODA4ODY5NDUwMzQyMTk5ODUz&filename=&opi=89354086",
+      "screenshotUrl": "https://lh3.googleusercontent.com/aida/AEtjO1WOsiZdoLpxSbhtBPyeZ49nfR0oIk497uXPqszIwE-EmXPWtNWq4hJEcgI-hIo4ORlds6zfA8fvXe-25ti5EYZuydjRjE4SE54LP-8MiwaaL2ySEbtT0IvhXCL0jcWtTB0TJWNEfCn7fU06orHidTJUEfZ39BILPJAIPHanWGIPWjmEMhHHttGxvY8AZJ83Tght5Z8QTXfaT4FuzOKn6j5TDk1lAHWMLTbXQoSh99KOO2lDdU1RkDAIcG0",
+      "directory": "minimal/step-4-1ea557bbf88b42c0ba15e761d59243df",
+      "localArtifacts": {
+        "htmlFile": "minimal/step-4-1ea557bbf88b42c0ba15e761d59243df/screen.html",
+        "screenshotFile": "minimal/step-4-1ea557bbf88b42c0ba15e761d59243df/screenshot.jpg",
+        "screenshotRequestUrl": "https://lh3.googleusercontent.com/aida/AEtjO1WOsiZdoLpxSbhtBPyeZ49nfR0oIk497uXPqszIwE-EmXPWtNWq4hJEcgI-hIo4ORlds6zfA8fvXe-25ti5EYZuydjRjE4SE54LP-8MiwaaL2ySEbtT0IvhXCL0jcWtTB0TJWNEfCn7fU06orHidTJUEfZ39BILPJAIPHanWGIPWjmEMhHHttGxvY8AZJ83Tght5Z8QTXfaT4FuzOKn6j5TDk1lAHWMLTbXQoSh99KOO2lDdU1RkDAIcG0=s0",
+        "htmlBytes": 23108,
+        "screenshotBytes": 191561,
+        "htmlSha256": "FC8BBDF5C36E188601FEA2BA7D8B365C454140A3A610E938412AD9625BC6AC09",
+        "screenshotSha256": "7DB49D933CFD21B8076483BD384BBF449441CF4E473E433243D7BDF74C11C8A4",
+        "verifiedWidth": 2560,
+        "verifiedHeight": 2048,
+        "screenshotFormat": "JPEG"
+      }
+    },
+    {
+      "id": "1d460d2a09d045b289a15ba91bd4139d",
+      "title": "Step 2: 检测结果清单 (极简版)",
+      "variant": "minimal",
+      "step": 2,
+      "width": "2560",
+      "height": "2048",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzAwMDY1ZTE5YThmMmM3ZDMwOTFmN2VhNjRiMzU0NjhlEgsSBxDiiIKFoAYYAZIBIwoKcHJvamVjdF9pZBIVQhMzODA4ODY5NDUwMzQyMTk5ODUz&filename=&opi=89354086",
+      "screenshotUrl": "https://lh3.googleusercontent.com/aida/AEtjO1VR3dhntTqIzmHOdYH75txGp4_kXnDZM-yJVMh3nuxfBz0vYoRxDHoySldKgK1XqIYSJM_85XYMH292UjjDbdglNBDRuxf7KOAAou-uaQjr1DGHknzlEJnR1pIn1ID3oIbjKierCV0TY0F2fd52bn3tr_ZnLJ-OPQm0uJ2lOUb7KWEQ97Rd0dfePzhBaDBVjBx07y0AVEalLvIZQ8yXvggppIVZ4_Uo5AVJndtAaxGJVzy1s2Z6NYWvfQ",
+      "directory": "minimal/step-2-1d460d2a09d045b289a15ba91bd4139d",
+      "localArtifacts": {
+        "htmlFile": "minimal/step-2-1d460d2a09d045b289a15ba91bd4139d/screen.html",
+        "screenshotFile": "minimal/step-2-1d460d2a09d045b289a15ba91bd4139d/screenshot.jpg",
+        "screenshotRequestUrl": "https://lh3.googleusercontent.com/aida/AEtjO1VR3dhntTqIzmHOdYH75txGp4_kXnDZM-yJVMh3nuxfBz0vYoRxDHoySldKgK1XqIYSJM_85XYMH292UjjDbdglNBDRuxf7KOAAou-uaQjr1DGHknzlEJnR1pIn1ID3oIbjKierCV0TY0F2fd52bn3tr_ZnLJ-OPQm0uJ2lOUb7KWEQ97Rd0dfePzhBaDBVjBx07y0AVEalLvIZQ8yXvggppIVZ4_Uo5AVJndtAaxGJVzy1s2Z6NYWvfQ=s0",
+        "htmlBytes": 30769,
+        "screenshotBytes": 263033,
+        "htmlSha256": "F923771377E132033283E64893E477A9A1C6191B903681D168F21EC82BA62AD9",
+        "screenshotSha256": "AD07F0F25807EA911B8822FECB9C3BBEC1C9A724162DDFBC449C5BFABB1CFCC6",
+        "verifiedWidth": 2560,
+        "verifiedHeight": 2048,
+        "screenshotFormat": "JPEG"
+      }
+    },
+    {
+      "id": "47da95276a824c739ca782427a8b2b83",
+      "title": "Step 1: 导入与规则 (亮色极简版)",
+      "variant": "light-minimal",
+      "step": 1,
+      "width": "2560",
+      "height": "2048",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzAwMDY1ZTE5YTk4MjFjMWYwN2M0YzJlNTFiMWUyNzI0EgsSBxDiiIKFoAYYAZIBIwoKcHJvamVjdF9pZBIVQhMzODA4ODY5NDUwMzQyMTk5ODUz&filename=&opi=89354086",
+      "screenshotUrl": "https://lh3.googleusercontent.com/aida/AEtjO1W0PRaFEw7gEVVHyk9nydS3ig-KdFAXpuI-ebCxZQf6Z5R2hsPXL8eb5mpKlWesudz49Qwj60yefJcbMsFyb2pJu9LHBwKB0ux9r_L0mRj2dwoAJ4w_Ji989OhA2lWMIaNq8hMPeYvJeITP-mldcmGW4d8Ctzl4GRmsDHpnLw8owVvLzukYnlDmWZf8JtSOd6Sr0bzBpOx9M38TME6BKk6Jh9jyjZ1-UrOuk60efOsNgiyzDkYs3dWA96k",
+      "directory": "light-minimal/step-1-47da95276a824c739ca782427a8b2b83",
+      "localArtifacts": {
+        "htmlFile": "light-minimal/step-1-47da95276a824c739ca782427a8b2b83/screen.html",
+        "screenshotFile": "light-minimal/step-1-47da95276a824c739ca782427a8b2b83/screenshot.jpg",
+        "screenshotRequestUrl": "https://lh3.googleusercontent.com/aida/AEtjO1W0PRaFEw7gEVVHyk9nydS3ig-KdFAXpuI-ebCxZQf6Z5R2hsPXL8eb5mpKlWesudz49Qwj60yefJcbMsFyb2pJu9LHBwKB0ux9r_L0mRj2dwoAJ4w_Ji989OhA2lWMIaNq8hMPeYvJeITP-mldcmGW4d8Ctzl4GRmsDHpnLw8owVvLzukYnlDmWZf8JtSOd6Sr0bzBpOx9M38TME6BKk6Jh9jyjZ1-UrOuk60efOsNgiyzDkYs3dWA96k=s0",
+        "htmlBytes": 22684,
+        "screenshotBytes": 214034,
+        "htmlSha256": "D650E95A2F3666E69E52455F78F5023F98722C7A86AA7DE24D77FD55C9C7238E",
+        "screenshotSha256": "363A5C25998755DB3044867FC7FC8F125FDBAF16D5393C9A0093E25C94777751",
+        "verifiedWidth": 2560,
+        "verifiedHeight": 2048,
+        "screenshotFormat": "JPEG"
+      }
+    },
+    {
+      "id": "f6d89bffd8a949eab682d5473d49e497",
+      "title": "Step 3: 处理确认 (亮色极简版)",
+      "variant": "light-minimal",
+      "step": 3,
+      "width": "2560",
+      "height": "2048",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzAwMDY1ZTE5YTk2ZmY1YzcwMzc0OWI5MzFmMzNlOGM4EgsSBxDiiIKFoAYYAZIBIwoKcHJvamVjdF9pZBIVQhMzODA4ODY5NDUwMzQyMTk5ODUz&filename=&opi=89354086",
+      "screenshotUrl": "https://lh3.googleusercontent.com/aida/AEtjO1WswNJN3lOuO1nUFkhQpeqC9_t8-TpwsJJpbr0geFC_kJ878R0r0SxNPSLDYnNhoYmPfsqC6EmHdXHSAoFO6itFnMjygGq4WVYUZpC0WYn5IWH-GCaWomj2br_1iHT60jI1H4g1K4zGYp-t3nx8LnrQZa7iXuWCrWSX9SdeOBmPMzOHgF3tWbYaweHrQPHDlne48asyuzv30uoEQvjj04tB8j7mjAHJdjXcNPNkexPyxsE1-WHttHmkomg",
+      "directory": "light-minimal/step-3-f6d89bffd8a949eab682d5473d49e497",
+      "localArtifacts": {
+        "htmlFile": "light-minimal/step-3-f6d89bffd8a949eab682d5473d49e497/screen.html",
+        "screenshotFile": "light-minimal/step-3-f6d89bffd8a949eab682d5473d49e497/screenshot.jpg",
+        "screenshotRequestUrl": "https://lh3.googleusercontent.com/aida/AEtjO1WswNJN3lOuO1nUFkhQpeqC9_t8-TpwsJJpbr0geFC_kJ878R0r0SxNPSLDYnNhoYmPfsqC6EmHdXHSAoFO6itFnMjygGq4WVYUZpC0WYn5IWH-GCaWomj2br_1iHT60jI1H4g1K4zGYp-t3nx8LnrQZa7iXuWCrWSX9SdeOBmPMzOHgF3tWbYaweHrQPHDlne48asyuzv30uoEQvjj04tB8j7mjAHJdjXcNPNkexPyxsE1-WHttHmkomg=s0",
+        "htmlBytes": 21615,
+        "screenshotBytes": 236846,
+        "htmlSha256": "3068497D8FCF7BD42D5C2E8AB388621490F52B38FB4BB5380859D0E10204191C",
+        "screenshotSha256": "4DC7A18431CA2E8FAD3DA4457985B8BBEF22D35DD270A8A1D5D89DFE35B61C53",
+        "verifiedWidth": 2560,
+        "verifiedHeight": 2048,
+        "screenshotFormat": "JPEG"
+      }
+    },
+    {
+      "id": "00b5cf3d34f54ea78f37ea69caedf46e",
+      "title": "Step 2: 检测结果清单 (亮色极简版)",
+      "variant": "light-minimal",
+      "step": 2,
+      "width": "2560",
+      "height": "2048",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzAwMDY1ZTE5YTkzMTg0YjkwOTFmN2VhNjRiMzU0NjhlEgsSBxDiiIKFoAYYAZIBIwoKcHJvamVjdF9pZBIVQhMzODA4ODY5NDUwMzQyMTk5ODUz&filename=&opi=89354086",
+      "screenshotUrl": "https://lh3.googleusercontent.com/aida/AEtjO1XGTYTa5iHZUH4dtp1DCy0SfxRSyTf21MAB6yRaPnBRmOjYZUmJ33M3PHFeFK6jGu769QRk9LxI-Qf4HYFrEYoH7l7UZcP4jolrk2llUTjdCOHiXu5vWJ0-Am0AGANUxfQ1uUzGgeuxFnxs9Da4K7Civ1ePPp708JnlH2SGK7AGxkz8j7YkHe531dxr8M7-iVDvVes3PqQQwjDOfbmabbLDm5vD__NaMGWH703Oa4oNW1uu2iDfHX4xuUY",
+      "directory": "light-minimal/step-2-00b5cf3d34f54ea78f37ea69caedf46e",
+      "localArtifacts": {
+        "htmlFile": "light-minimal/step-2-00b5cf3d34f54ea78f37ea69caedf46e/screen.html",
+        "screenshotFile": "light-minimal/step-2-00b5cf3d34f54ea78f37ea69caedf46e/screenshot.jpg",
+        "screenshotRequestUrl": "https://lh3.googleusercontent.com/aida/AEtjO1XGTYTa5iHZUH4dtp1DCy0SfxRSyTf21MAB6yRaPnBRmOjYZUmJ33M3PHFeFK6jGu769QRk9LxI-Qf4HYFrEYoH7l7UZcP4jolrk2llUTjdCOHiXu5vWJ0-Am0AGANUxfQ1uUzGgeuxFnxs9Da4K7Civ1ePPp708JnlH2SGK7AGxkz8j7YkHe531dxr8M7-iVDvVes3PqQQwjDOfbmabbLDm5vD__NaMGWH703Oa4oNW1uu2iDfHX4xuUY=s0",
+        "htmlBytes": 29554,
+        "screenshotBytes": 286831,
+        "htmlSha256": "90CF252ABE6DACBAE05D809843E305A8CC151ECF2D503B95027BC51265C86654",
+        "screenshotSha256": "93E056DF61925D036E34E4918C2196739A1FA25108FDC64D52937A6D879A259A",
+        "verifiedWidth": 2560,
+        "verifiedHeight": 2048,
+        "screenshotFormat": "JPEG"
+      }
+    },
+    {
+      "id": "38b19248f2d6414eb414bc532aaddd66",
+      "title": "Step 4: 处理完成 (亮色极简版)",
+      "variant": "light-minimal",
+      "step": 4,
+      "width": "2560",
+      "height": "2048",
+      "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzAwMDY1ZTE5YTk5Njg4MzIwN2M0ZjFiNjc0MTk4NGQyEgsSBxDiiIKFoAYYAZIBIwoKcHJvamVjdF9pZBIVQhMzODA4ODY5NDUwMzQyMTk5ODUz&filename=&opi=89354086",
+      "screenshotUrl": "https://lh3.googleusercontent.com/aida/AEtjO1VTKpDiTBc57pAx2eu7glOf5DD_a9TzTSRDr7jdRxKTyAPzOIMbEWxSwhdAPd0iWenCqUwKXxJTFEWisoSzlgJUVcCqwfRXiYqNoJP56O1dAhY4kzw-CIYRIIWDLM88plxder1xz6e1Se6_wPYddmUJi0Vj4Tvy0gIAyflJD-0N4zdihZ7zKx97XcFOimQgbP3spWV9x58XrEdVM3znJ2BlCdZ3jM1QlxkRcB-qjJeazTgdVlGVAxo4Chw",
+      "directory": "light-minimal/step-4-38b19248f2d6414eb414bc532aaddd66",
+      "localArtifacts": {
+        "htmlFile": "light-minimal/step-4-38b19248f2d6414eb414bc532aaddd66/screen.html",
+        "screenshotFile": "light-minimal/step-4-38b19248f2d6414eb414bc532aaddd66/screenshot.jpg",
+        "screenshotRequestUrl": "https://lh3.googleusercontent.com/aida/AEtjO1VTKpDiTBc57pAx2eu7glOf5DD_a9TzTSRDr7jdRxKTyAPzOIMbEWxSwhdAPd0iWenCqUwKXxJTFEWisoSzlgJUVcCqwfRXiYqNoJP56O1dAhY4kzw-CIYRIIWDLM88plxder1xz6e1Se6_wPYddmUJi0Vj4Tvy0gIAyflJD-0N4zdihZ7zKx97XcFOimQgbP3spWV9x58XrEdVM3znJ2BlCdZ3jM1QlxkRcB-qjJeazTgdVlGVAxo4Chw=s0",
+        "htmlBytes": 23279,
+        "screenshotBytes": 209884,
+        "htmlSha256": "A8D8704FA2ACCA9B9931A0D7624718048E87AE2374D36BF41AA3A10C876701E1",
+        "screenshotSha256": "7888A99E5D0632B776D8DD0C08127690C0B8DEC327F19041E19C8AAD6C3406E5",
+        "verifiedWidth": 2560,
+        "verifiedHeight": 2048,
+        "screenshotFormat": "JPEG"
+      }
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+<!DOCTYPE html><html class="dark" lang="zh-CN" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>ImageTransformer</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "secondary-fixed-dim": "#b4c5ff",
+        "primary": "#c3c0ff",
+        "on-secondary-fixed-variant": "#003ea8",
+        "outline": "#918fa1",
+        "on-error-container": "#ffdad6",
+        "primary-fixed": "#e2dfff",
+        "tertiary": "#4edea3",
+        "surface-container-lowest": "#060e20",
+        "on-surface": "#dae2fd",
+        "on-tertiary-fixed": "#002113",
+        "error-container": "#93000a",
+        "on-tertiary-container": "#67f4b7",
+        "surface-bright": "#31394d",
+        "on-tertiary": "#003824",
+        "surface-container-highest": "#2d3449",
+        "inverse-surface": "#dae2fd",
+        "on-primary-fixed": "#0f0069",
+        "on-secondary": "#002a78",
+        "primary-container": "#4f46e5",
+        "on-tertiary-fixed-variant": "#005236",
+        "on-secondary-container": "#cdd7ff",
+        "surface-container-low": "#131b2e",
+        "inverse-on-surface": "#283044",
+        "background": "#0b1326",
+        "outline-variant": "#464555",
+        "on-primary": "#1d00a5",
+        "on-background": "#dae2fd",
+        "surface": "#0b1326",
+        "on-surface-variant": "#c7c4d8",
+        "surface-container": "#171f33",
+        "on-primary-fixed-variant": "#3323cc",
+        "surface-dim": "#0b1326",
+        "on-primary-container": "#dad7ff",
+        "primary-fixed-dim": "#c3c0ff",
+        "tertiary-fixed-dim": "#4edea3",
+        "tertiary-fixed": "#6ffbbe",
+        "secondary-container": "#0053db",
+        "surface-container-high": "#222a3d",
+        "on-secondary-fixed": "#00174b",
+        "surface-variant": "#2d3449",
+        "secondary": "#b4c5ff",
+        "secondary-fixed": "#dbe1ff",
+        "surface-tint": "#c3c0ff",
+        "tertiary-container": "#006e4b",
+        "on-error": "#690005",
+        "inverse-primary": "#4d44e3",
+        "error": "#ffb4ab"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.125rem",
+        "lg": "0.25rem",
+        "xl": "0.5rem",
+        "full": "0.75rem"
+      },
+      "spacing": {
+        "space-md": "0.75rem",
+        "margin": "1rem",
+        "gutter-compact": "0.5rem",
+        "gutter": "0.75rem",
+        "space-xl": "1.5rem",
+        "space-sm": "0.5rem",
+        "space-lg": "1rem",
+        "margin-window": "0.5rem",
+        "space-xs": "0.25rem"
+      },
+      "fontFamily": {
+        "headline-sm": ["Geist"],
+        "body-md": ["Geist"],
+        "headline-xl": ["Geist"],
+        "label-sm": ["JetBrains Mono"],
+        "headline-lg": ["Geist"],
+        "body-lg": ["Geist"],
+        "body-sm": ["Geist"],
+        "label-md": ["JetBrains Mono"]
+      },
+      "fontSize": {
+        "headline-sm": ["1rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+        "body-md": ["0.875rem", {"lineHeight": "1.375rem", "letterSpacing": "0em", "fontWeight": "400"}],
+        "headline-xl": ["1.75rem", {"lineHeight": "2.25rem", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+        "label-sm": ["0.6875rem", {"lineHeight": "0.875rem", "letterSpacing": "0.03em", "fontWeight": "500"}],
+        "headline-lg": ["1.25rem", {"lineHeight": "1.75rem", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+        "body-lg": ["0.9375rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+        "body-sm": ["0.8125rem", {"lineHeight": "1.25rem", "letterSpacing": "0em", "fontWeight": "400"}],
+        "label-md": ["0.75rem", {"lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500"}]
+      }
+    }
+  }
+}</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><div class="min-h-screen flex flex-col p-margin-window bg-surface-container-lowest"><header class="fixed top-margin-window left-margin-window right-margin-window z-50 bg-surface/90 backdrop-blur-xl border border-outline-variant/30 rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.36)]"><div class="h-14 px-space-lg flex items-center justify-between select-none"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-xs"><button aria-label="关闭窗口" class="w-3 h-3 rounded-full bg-error/80 hover:bg-error transition-colors flex items-center justify-center group"><span class="material-symbols-outlined text-[9px] text-on-error opacity-0 group-hover:opacity-100">close</span></button><button aria-label="最小化窗口" class="w-3 h-3 rounded-full bg-outline-variant hover:bg-outline transition-colors flex items-center justify-center group"><span class="material-symbols-outlined text-[9px] text-surface opacity-0 group-hover:opacity-100">remove</span></button><button aria-label="最大化窗口" class="w-3 h-3 rounded-full bg-tertiary-container hover:bg-tertiary transition-colors flex items-center justify-center group"><span class="material-symbols-outlined text-[8px] text-on-tertiary opacity-0 group-hover:opacity-100">fullscreen</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><span class="material-symbols-outlined text-primary text-[20px]">tune</span><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">ImageTransformer</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant">v2.4 Engine</span></div></div><nav class="hidden md:flex items-center gap-space-xs p-1 bg-surface-container-low rounded-xl border border-outline-variant/30" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"><a class="px-space-md py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="import-rules" href="#">1. 导入与规则</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><a aria-current="page" class="px-space-md py-1.5 transition-colors bg-primary-container text-on-primary-container font-headline-sm rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]" data-path="inspect-results" href="#">2. 检查结果</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><a class="px-space-md py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="confirm-process" href="#">3. 确认与处理</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><a class="px-space-md py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="complete" href="#">4. 完成</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container-high/60 p-1 rounded-lg border border-outline-variant/30 text-xs" role="radiogroup" aria-label="主题切换">
+  <button class="flex items-center gap-1 px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface transition-colors">
+    <span class="material-symbols-outlined text-[16px] text-outline">light_mode</span>
+    <span class="">浅色</span>
+  </button>
+  <button class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-bright text-on-surface shadow-xs font-medium transition-colors">
+    <span class="material-symbols-outlined text-[16px] text-primary">dark_mode</span>
+    <span class="">深色</span>
+  </button>
+</div></div></div></header><main class="flex-1 w-full pt-14 bg-surface-container-lowest flex flex-col"><div class="flex flex-col w-full">
+<div class="w-full max-w-5xl mx-auto px-space-md py-space-xl flex flex-col gap-space-xl pb-32">
+<!-- Step Bar (Synchronized with Shell Step 2) -->
+<div class="flex items-center justify-between px-space-lg py-space-sm bg-surface-container rounded-xl shadow-sm">
+<div class="flex items-center gap-space-sm text-on-surface-variant">
+<span class="w-5 h-5 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+<span class="font-body-sm text-body-sm">1. 导入与规则</span>
+</div>
+<div class="w-8 h-[1px] bg-surface-variant"></div>
+<div class="flex items-center gap-space-sm text-primary">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-sm text-label-sm shadow-[0_0_12px_rgba(79,70,229,0.5)]">2</span>
+<span class="font-headline-sm text-body-sm text-on-surface">2. 检查结果清单</span>
+</div>
+<div class="w-8 h-[1px] bg-surface-variant"></div>
+<div class="flex items-center gap-space-sm text-on-surface-variant/60">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm">3</span>
+<span class="font-body-sm text-body-sm">3. 确认与处理</span>
+</div>
+<div class="w-8 h-[1px] bg-surface-variant"></div>
+<div class="flex items-center gap-space-sm text-on-surface-variant/60">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm">4</span>
+<span class="font-body-sm text-body-sm">4. 完成交付</span>
+</div>
+</div>
+<!-- Header & Summary Stats -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-primary tracking-widest uppercase mb-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Scan Completed • Rule-Profile: Standard Student ID
+          </div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+            检测完成：发现 <span class="text-primary font-headline-xl">86</span> 张图片需适配调整
+          </h1>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-md py-1.5 rounded-lg flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[15px] text-tertiary">verified</span>
+          规格标准: 295×413 px • 20-200 KB • JPG
+        </div>
+</div>
+<!-- 4 Stats Cards in Row -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm">
+<!-- Card 1 -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">扫描总量</span>
+<div class="flex items-baseline justify-between mt-space-sm">
+<span class="font-headline-xl text-headline-xl text-on-surface">128</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">张图片</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-secondary-fixed-dim h-full w-full"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">完全合规 (直通)</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+</div>
+<div class="flex items-baseline justify-between mt-space-sm">
+<span class="font-headline-xl text-headline-xl text-tertiary">42</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary">32.8%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 32.8%"></div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">待调整处理</span>
+<span class="material-symbols-outlined text-primary text-[18px]">auto_fix_high</span>
+</div>
+<div class="flex items-baseline justify-between mt-space-sm">
+<span class="font-headline-xl text-headline-xl text-on-surface">81</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container">63.3%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary-container h-full" style="width: 63.3%"></div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">异常/自动跳过</span>
+<span class="material-symbols-outlined text-error text-[18px]">block</span>
+</div>
+<div class="flex items-baseline justify-between mt-space-sm">
+<span class="font-headline-xl text-headline-xl text-error">5</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-error-container text-on-error-container">3.9%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-error h-full" style="width: 3.9%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Filter Tabs & Batch Tools -->
+<section class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-1.5 bg-surface-container p-1 rounded-xl shadow-sm" id="tabFilterGroup">
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-body-sm flex items-center gap-space-xs shadow-sm transition-all" data-filter="pending" onclick="setFilter('pending')">
+<span class="">待调整</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-lowest/40 font-label-sm text-label-sm">81</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-sm text-body-sm flex items-center gap-space-xs transition-all" data-filter="all" onclick="setFilter('all')">
+<span class="">全部清单</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-highest font-label-sm text-label-sm">128</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-sm text-body-sm flex items-center gap-space-xs transition-all" data-filter="passed" onclick="setFilter('passed')">
+<span class="">已合规</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-highest font-label-sm text-label-sm">42</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-sm text-body-sm flex items-center gap-space-xs transition-all" data-filter="error" onclick="setFilter('error')">
+<span class="">无法处理</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-highest font-label-sm text-label-sm">5</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
+<div class="relative w-full sm:w-56">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container rounded-lg text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" placeholder="快速检索文件名、系别..." type="text">
+</div>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface shadow-sm" title="批量规则再定义">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</section>
+<!-- Inspection Table List -->
+<div class="bg-surface-container rounded-xl shadow-md overflow-hidden flex flex-col">
+<!-- Table Header -->
+<div class="grid grid-cols-12 px-space-lg py-space-sm bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<div class="col-span-4 flex items-center gap-space-sm">
+<span class="">文件名称 / 路径</span>
+</div>
+<div class="col-span-3">当前参数</div>
+<div class="col-span-2">目标规格</div>
+<div class="col-span-3 text-right">检测诊断 / 操作方案</div>
+</div>
+<!-- Table Body Rows -->
+<div class="divide-y-0 flex flex-col">
+<!-- Row 1: 张伟.png (Needs Adjustment) -->
+<div class="grid grid-cols-12 px-space-lg py-space-md items-center hover:bg-surface-container-high/40 transition-colors group">
+<div class="col-span-4 flex items-center gap-space-md min-w-0 pr-space-sm">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex-shrink-0 flex items-center justify-center overflow-hidden relative shadow-sm">
+<span class="material-symbols-outlined text-outline-variant text-[22px]">image</span>
+<span class="absolute bottom-0 right-0 font-label-sm text-[9px] px-1 bg-surface-container-lowest/80 text-secondary-fixed-dim uppercase">png</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md text-on-surface truncate group-hover:text-primary transition-colors">张伟.png</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 truncate">/计算机系/2024届硕士/</span>
+</div>
+</div>
+<div class="col-span-3 flex flex-col justify-center">
+<span class="font-label-md text-label-md text-on-surface">1200 × 800 px</span>
+<span class="font-label-sm text-label-sm text-error/90 flex items-center gap-1">
+<span class="">1.4 MB</span>
+<span class="text-on-surface-variant/40">•</span>
+<span class="">PNG-24</span>
+</span>
+</div>
+<div class="col-span-2 flex flex-col justify-center font-label-sm text-label-sm">
+<span class="text-on-surface">295 × 413 px</span>
+<span class="text-on-surface-variant">&lt; 200 KB • JPG</span>
+</div>
+<div class="col-span-3 flex items-center justify-end gap-1.5 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">智能裁剪裁切</span>
+<span class="px-2 py-0.5 rounded bg-primary-container/40 text-primary font-label-sm text-label-sm">重压缩</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm">转码JPG</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-variant/20 mx-space-lg"></div>
+<!-- Row 2: 李四_原图.jpg (File size below lower limit -> Skip) -->
+<div class="grid grid-cols-12 px-space-lg py-space-md items-center hover:bg-surface-container-high/40 transition-colors group">
+<div class="col-span-4 flex items-center gap-space-md min-w-0 pr-space-sm">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex-shrink-0 flex items-center justify-center overflow-hidden relative shadow-sm">
+<span class="material-symbols-outlined text-outline-variant text-[22px]">broken_image</span>
+<span class="absolute bottom-0 right-0 font-label-sm text-[9px] px-1 bg-surface-container-lowest/80 text-on-surface-variant uppercase">jpg</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md text-on-surface truncate group-hover:text-primary transition-colors">李四_原图.jpg</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 truncate">/艺术学院/本科学员/</span>
+</div>
+</div>
+<div class="col-span-3 flex flex-col justify-center">
+<span class="font-label-md text-label-md text-on-surface">300 × 300 px</span>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="">15.2 KB</span>
+<span class="text-on-surface-variant/40">•</span>
+<span class="">JPG</span>
+</span>
+</div>
+<div class="col-span-2 flex flex-col justify-center font-label-sm text-label-sm">
+<span class="text-on-surface">295 × 413 px</span>
+<span class="text-on-surface-variant">&gt; 20 KB (下限约束)</span>
+</div>
+<div class="col-span-3 flex items-center justify-end">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span class="">体积低于20KB，将自动跳过</span>
+</div>
+</div>
+</div>
+<div class="h-[1px] bg-surface-variant/20 mx-space-lg"></div>
+<!-- Row 3: 王建国_标准.jpg (Already fully compliant) -->
+<div class="grid grid-cols-12 px-space-lg py-space-md items-center hover:bg-surface-container-high/40 transition-colors group">
+<div class="col-span-4 flex items-center gap-space-md min-w-0 pr-space-sm">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex-shrink-0 flex items-center justify-center overflow-hidden relative shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-[22px]">check</span>
+<span class="absolute bottom-0 right-0 font-label-sm text-[9px] px-1 bg-surface-container-lowest/80 text-tertiary uppercase">jpg</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md text-on-surface truncate group-hover:text-primary transition-colors">王建国_标准.jpg</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 truncate">/机械工程/留学生库/</span>
+</div>
+</div>
+<div class="col-span-3 flex flex-col justify-center">
+<span class="font-label-md text-label-md text-tertiary">295 × 413 px</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="">48.6 KB</span>
+<span class="text-on-surface-variant/40">•</span>
+<span class="">JPG</span>
+</span>
+</div>
+<div class="col-span-2 flex flex-col justify-center font-label-sm text-label-sm">
+<span class="text-on-surface">295 × 413 px</span>
+<span class="text-on-surface-variant">20-200 KB • JPG</span>
+</div>
+<div class="col-span-3 flex items-center justify-end">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+<span class="">规格完全一致 (已通过)</span>
+</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-variant/20 mx-space-lg"></div>
+<!-- Row 4: corrupted_img.webp (Corrupted) -->
+<div class="grid grid-cols-12 px-space-lg py-space-md items-center hover:bg-surface-container-high/40 transition-colors group">
+<div class="col-span-4 flex items-center gap-space-md min-w-0 pr-space-sm">
+<div class="w-10 h-10 rounded bg-error-container/40 flex-shrink-0 flex items-center justify-center overflow-hidden relative shadow-sm">
+<span class="material-symbols-outlined text-error text-[20px]">report</span>
+<span class="absolute bottom-0 right-0 font-label-sm text-[9px] px-1 bg-surface-container-lowest/80 text-error uppercase">err</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md text-error truncate">corrupted_img.webp</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/50 truncate">/未分类导入/</span>
+</div>
+</div>
+<div class="col-span-3 flex flex-col justify-center">
+<span class="font-label-md text-label-md text-outline">0 × 0 px</span>
+<span class="font-label-sm text-label-sm text-error">0 KB (Header EOF)</span>
+</div>
+<div class="col-span-2 flex flex-col justify-center font-label-sm text-label-sm text-outline">
+<span class="">无法解析头信息</span>
+</div>
+<div class="col-span-3 flex items-center justify-end">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+<span class="">文件损坏，自动跳过</span>
+</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-variant/20 mx-space-lg"></div>
+<!-- Row 5: 赵晓萌_报名照.jpeg (Additional sample row for visual rhythm) -->
+<div class="grid grid-cols-12 px-space-lg py-space-md items-center hover:bg-surface-container-high/40 transition-colors group">
+<div class="col-span-4 flex items-center gap-space-md min-w-0 pr-space-sm">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex-shrink-0 flex items-center justify-center overflow-hidden relative shadow-sm">
+<span class="material-symbols-outlined text-outline-variant text-[22px]">image</span>
+<span class="absolute bottom-0 right-0 font-label-sm text-[9px] px-1 bg-surface-container-lowest/80 text-on-surface-variant uppercase">jpeg</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md text-on-surface truncate group-hover:text-primary transition-colors">赵晓萌_报名照.jpeg</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 truncate">/临床医学院/本科教务/</span>
+</div>
+</div>
+<div class="col-span-3 flex flex-col justify-center">
+<span class="font-label-md text-label-md text-on-surface">590 × 826 px</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="">310 KB</span>
+<span class="text-on-surface-variant/40">•</span>
+<span class="">比例一致 (2:2.8)</span>
+</span>
+</div>
+<div class="col-span-2 flex flex-col justify-center font-label-sm text-label-sm">
+<span class="text-on-surface">295 × 413 px</span>
+<span class="text-on-surface-variant">&lt; 200 KB • JPG</span>
+</div>
+<div class="col-span-3 flex items-center justify-end gap-1.5">
+<span class="px-2 py-0.5 rounded bg-primary-container/40 text-primary font-label-sm text-label-sm">等比缩小 50%</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm">无损压制</span>
+</div>
+</div>
+</div>
+<!-- Pagination / Count Meta Bar -->
+<div class="px-space-lg py-space-sm bg-surface-container-high/70 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-space-sm">
+<span class="">显示 1 - 5 / 共 81 张待调整</span>
+<span class="text-outline-variant">•</span>
+<span class="">执行模式: 批量预定标准变换</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface" disabled="">上一页</button>
+<span class="px-2 py-1 rounded bg-primary-container text-on-primary-container font-headline-sm">1</span>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-highest text-on-surface">2</button>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-highest text-on-surface">3</button>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-highest text-on-surface">下一页</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Control Surface -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface/90 backdrop-blur-xl shadow-[0_-8px_24px_rgba(0,0,0,0.45)]">
+<div class="max-w-5xl mx-auto px-space-md py-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<!-- Back Navigation Button -->
+<a class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm flex items-center gap-space-xs transition-colors shadow-sm" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span class="">重新配置规则</span>
+</a>
+<!-- Summary Info + Action CTA -->
+<div class="flex items-center gap-space-lg w-full sm:w-auto justify-between sm:justify-end">
+<div class="text-right hidden sm:flex flex-col">
+<div class="font-headline-sm text-body-sm text-on-surface flex items-center gap-1.5 justify-end">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            已选定 <span class="font-headline-sm text-primary">75</span> 张可自动修正图片
+          </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+            6 张由于体积过小跳过 • 5 张文件格式损坏
+          </span>
+</div>
+<button class="px-space-xl py-2.5 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-headline-sm text-body-md flex items-center gap-space-sm shadow-[0_4px_16px_rgba(79,70,229,0.35)] hover:shadow-[0_4px_20px_rgba(79,70,229,0.5)] transition-all">
+<span class="">下一步：确认处理 (75 张)</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function setFilter(filterType) {
+    const buttons = document.querySelectorAll('#tabFilterGroup button');
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-filter') === filterType) {
+        btn.className = 'px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-body-sm flex items-center gap-space-xs shadow-sm transition-all';
+      } else {
+        btn.className = 'px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-sm text-body-sm flex items-center gap-space-xs transition-all';
+      }
+    });
+  }
+</script></main><footer class="w-full mt-auto py-space-sm px-space-lg bg-surface-container-lowest border-t border-outline-variant/20 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant"><div class="flex items-center gap-space-md"><span class="">GPU加速: 就绪 (Metal/Vulkan)</span><span class="">缓存占用: 18.4 MB</span></div><div class="flex items-center gap-space-md"><span class="">单机离线保密环境</span><span class="">ImageTransformer Desktop</span></div></footer></div>
+
+
+
+</body></html>

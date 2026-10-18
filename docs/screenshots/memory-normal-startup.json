@@ -1,0 +1,57 @@
+{
+  "phase": "normal_startup_idle",
+  "processes": [
+    {
+      "Id": 58772,
+      "ProcessName": "image-transformer",
+      "WorkingSet64": 24666112,
+      "PrivateMemorySize64": 6356992,
+      "CPU": 0.0625
+    },
+    {
+      "Id": 12348,
+      "ProcessName": "msedgewebview2",
+      "WorkingSet64": 64708608,
+      "PrivateMemorySize64": 84738048,
+      "CPU": 0.171875
+    },
+    {
+      "Id": 16576,
+      "ProcessName": "msedgewebview2",
+      "WorkingSet64": 8323072,
+      "PrivateMemorySize64": 2465792,
+      "CPU": 0.046875
+    },
+    {
+      "Id": 22940,
+      "ProcessName": "msedgewebview2",
+      "WorkingSet64": 37339136,
+      "PrivateMemorySize64": 11792384,
+      "CPU": 0.046875
+    },
+    {
+      "Id": 23848,
+      "ProcessName": "msedgewebview2",
+      "WorkingSet64": 114143232,
+      "PrivateMemorySize64": 36569088,
+      "CPU": 0.34375
+    },
+    {
+      "Id": 25108,
+      "ProcessName": "msedgewebview2",
+      "WorkingSet64": 19578880,
+      "PrivateMemorySize64": 7725056,
+      "CPU": 0.0625
+    },
+    {
+      "Id": 28176,
+      "ProcessName": "msedgewebview2",
+      "WorkingSet64": 68227072,
+      "PrivateMemorySize64": 29585408,
+      "CPU": 0.109375
+    }
+  ],
+  "workingSetMiB": 321.38,
+  "privateMiB": 170.93,
+  "time": "2026-10-18T19:26:06.1847371+08:00"
+}

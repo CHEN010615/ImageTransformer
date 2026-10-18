@@ -1,0 +1,355 @@
+<!DOCTYPE html><html class="dark" lang="zh-CN" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>ImageTransformer</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "secondary-fixed-dim": "#b4c5ff",
+        "primary": "#c3c0ff",
+        "on-secondary-fixed-variant": "#003ea8",
+        "outline": "#918fa1",
+        "on-error-container": "#ffdad6",
+        "primary-fixed": "#e2dfff",
+        "tertiary": "#4edea3",
+        "surface-container-lowest": "#060e20",
+        "on-surface": "#dae2fd",
+        "on-tertiary-fixed": "#002113",
+        "error-container": "#93000a",
+        "on-tertiary-container": "#67f4b7",
+        "surface-bright": "#31394d",
+        "on-tertiary": "#003824",
+        "surface-container-highest": "#2d3449",
+        "inverse-surface": "#dae2fd",
+        "on-primary-fixed": "#0f0069",
+        "on-secondary": "#002a78",
+        "primary-container": "#4f46e5",
+        "on-tertiary-fixed-variant": "#005236",
+        "on-secondary-container": "#cdd7ff",
+        "surface-container-low": "#131b2e",
+        "inverse-on-surface": "#283044",
+        "background": "#0b1326",
+        "outline-variant": "#464555",
+        "on-primary": "#1d00a5",
+        "on-background": "#dae2fd",
+        "surface": "#0b1326",
+        "on-surface-variant": "#c7c4d8",
+        "surface-container": "#171f33",
+        "on-primary-fixed-variant": "#3323cc",
+        "surface-dim": "#0b1326",
+        "on-primary-container": "#dad7ff",
+        "primary-fixed-dim": "#c3c0ff",
+        "tertiary-fixed-dim": "#4edea3",
+        "tertiary-fixed": "#6ffbbe",
+        "secondary-container": "#0053db",
+        "surface-container-high": "#222a3d",
+        "on-secondary-fixed": "#00174b",
+        "surface-variant": "#2d3449",
+        "secondary": "#b4c5ff",
+        "secondary-fixed": "#dbe1ff",
+        "surface-tint": "#c3c0ff",
+        "tertiary-container": "#006e4b",
+        "on-error": "#690005",
+        "inverse-primary": "#4d44e3",
+        "error": "#ffb4ab"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.125rem",
+        "lg": "0.25rem",
+        "xl": "0.5rem",
+        "full": "0.75rem"
+      },
+      "spacing": {
+        "space-md": "0.75rem",
+        "margin": "1rem",
+        "gutter-compact": "0.5rem",
+        "gutter": "0.75rem",
+        "space-xl": "1.5rem",
+        "space-sm": "0.5rem",
+        "space-lg": "1rem",
+        "margin-window": "0.5rem",
+        "space-xs": "0.25rem"
+      },
+      "fontFamily": {
+        "headline-sm": ["Geist"],
+        "body-md": ["Geist"],
+        "headline-xl": ["Geist"],
+        "label-sm": ["JetBrains Mono"],
+        "headline-lg": ["Geist"],
+        "body-lg": ["Geist"],
+        "body-sm": ["Geist"],
+        "label-md": ["JetBrains Mono"]
+      },
+      "fontSize": {
+        "headline-sm": ["1rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+        "body-md": ["0.875rem", {"lineHeight": "1.375rem", "letterSpacing": "0em", "fontWeight": "400"}],
+        "headline-xl": ["1.75rem", {"lineHeight": "2.25rem", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+        "label-sm": ["0.6875rem", {"lineHeight": "0.875rem", "letterSpacing": "0.03em", "fontWeight": "500"}],
+        "headline-lg": ["1.25rem", {"lineHeight": "1.75rem", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+        "body-lg": ["0.9375rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+        "body-sm": ["0.8125rem", {"lineHeight": "1.25rem", "letterSpacing": "0em", "fontWeight": "400"}],
+        "label-md": ["0.75rem", {"lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500"}]
+      }
+    }
+  }
+}</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><div class="min-h-screen flex flex-col p-margin-window bg-surface-container-lowest"><header class="fixed top-margin-window left-margin-window right-margin-window z-50 bg-surface/90 backdrop-blur-xl border border-outline-variant/30 rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.36)]"><div class="h-14 px-space-lg flex items-center justify-between select-none"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-xs"><button aria-label="关闭窗口" class="w-3 h-3 rounded-full bg-error/80 hover:bg-error transition-colors flex items-center justify-center group"><span class="material-symbols-outlined text-[9px] text-on-error opacity-0 group-hover:opacity-100">close</span></button><button aria-label="最小化窗口" class="w-3 h-3 rounded-full bg-outline-variant hover:bg-outline transition-colors flex items-center justify-center group"><span class="material-symbols-outlined text-[9px] text-surface opacity-0 group-hover:opacity-100">remove</span></button><button aria-label="最大化窗口" class="w-3 h-3 rounded-full bg-tertiary-container hover:bg-tertiary transition-colors flex items-center justify-center group"><span class="material-symbols-outlined text-[8px] text-on-tertiary opacity-0 group-hover:opacity-100">fullscreen</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><span class="material-symbols-outlined text-primary text-[20px]">tune</span><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">ImageTransformer</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant">v2.4 Engine</span></div></div><nav class="hidden md:flex items-center gap-space-xs p-1 bg-surface-container-low rounded-xl border border-outline-variant/30" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"><a class="px-space-md py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="import-rules" href="#">1. 导入与规则</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><a class="px-space-md py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="inspect-results" href="#">2. 检查结果</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><a aria-current="page" class="px-space-md py-1.5 transition-colors bg-primary-container text-on-primary-container font-headline-sm rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]" data-path="confirm-process" href="#">3. 确认与处理</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><a class="px-space-md py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="complete" href="#">4. 完成</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container-high/60 p-1 rounded-lg border border-outline-variant/30 text-xs" role="radiogroup" aria-label="主题切换">
+  <button class="flex items-center gap-1 px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface transition-colors">
+    <span class="material-symbols-outlined text-[16px] text-outline">light_mode</span>
+    <span class="">浅色</span>
+  </button>
+  <button class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-bright text-on-surface shadow-xs font-medium transition-colors">
+    <span class="material-symbols-outlined text-[16px] text-primary">dark_mode</span>
+    <span class="">深色</span>
+  </button>
+</div></div></div></header><main class="flex-1 w-full pt-14 bg-surface-container-lowest flex flex-col"><div class="flex flex-col w-full items-center justify-center py-space-xl px-space-md select-none">
+<!-- Subtle Ambient Glow Behind Card -->
+<div class="relative w-full max-w-3xl flex flex-col items-center">
+<div class="absolute -top-12 -left-16 w-80 h-80 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-16 -right-16 w-80 h-80 bg-secondary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Step Bar Breadcrumb (Centered Stage) -->
+<div class="w-full flex items-center justify-between mb-space-lg px-space-sm">
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[14px]">done</span>
+</span>
+<span class="text-on-surface-variant">1. 导入与规则</span>
+</div>
+<div class="flex-1 mx-space-sm h-0.5 bg-tertiary/40 rounded"></div>
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[14px]">done</span>
+</span>
+<span class="text-on-surface-variant">2. 检查结果</span>
+</div>
+<div class="flex-1 mx-space-sm h-0.5 bg-primary rounded"></div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-on-surface">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+          3
+        </span>
+<span class="font-headline-sm text-headline-sm text-primary">处理确认</span>
+</div>
+<div class="flex-1 mx-space-sm h-0.5 bg-surface-container-highest rounded"></div>
+<div class="flex items-center gap-space-sm text-outline font-label-sm text-label-sm opacity-60">
+<span class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center">
+          4
+        </span>
+<span class="">完成</span>
+</div>
+</div>
+<!-- Main Focused Confirmation Card -->
+<div class="relative w-full bg-surface-container/80 backdrop-blur-2xl rounded-xl shadow-2xl p-space-xl flex flex-col gap-space-lg">
+<!-- Top Specular Highlight subtle accent -->
+<div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+<!-- 1. Warning & Scope Header -->
+<div class="flex items-start gap-space-md">
+<div class="p-space-sm rounded-xl bg-surface-container-high text-primary flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div class="flex-1 flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">批量处理确认</h1>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-highest text-secondary-fixed">不可撤销操作</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            请仔细确认以下处理规则与覆盖范围。确认后引擎将立即对本地图片执行批量重采样，并直接写回目标文件。
+          </p>
+</div>
+</div>
+<!-- 2. Visual Clarification Cards (3-Column Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card A: 覆盖说明 (Overwrite) -->
+<div class="group flex flex-col bg-surface-container-low rounded-xl p-space-md transition-all duration-150 hover:bg-surface-container-high hover:shadow-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs text-error">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">覆盖写入</span>
+</div>
+<span class="font-label-sm text-label-sm text-error bg-error-container/20 px-space-xs py-0.5 rounded">无历史回退</span>
+</div>
+<!-- Mini Abstract Visual for Overwrite -->
+<div class="my-space-xs h-16 w-full rounded-lg bg-surface-container-lowest flex items-center justify-center gap-space-md px-space-sm overflow-hidden">
+<div class="flex flex-col items-center gap-1 opacity-75">
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant">folder_zip</span>
+<span class="font-label-sm text-label-sm text-outline">源存档</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">arrow_forward</span>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-[22px] text-primary">save</span>
+<span class="font-label-sm text-label-sm text-primary">直接覆盖</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+            直接更新原文件与 ZIP 压缩包，软件不提供撤销备份，请确保已备份重要底稿。
+          </p>
+</div>
+<!-- Card B: 画面调整 (Stretch Notice) -->
+<div class="group flex flex-col bg-surface-container-low rounded-xl p-space-md transition-all duration-150 hover:bg-surface-container-high hover:shadow-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs text-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]">aspect_ratio</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">画面调整</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary-fixed bg-secondary-container/20 px-space-xs py-0.5 rounded">固定规格</span>
+</div>
+<!-- Mini Before/After Vector Aspect Comparison -->
+<div class="my-space-xs h-16 w-full rounded-lg bg-surface-container-lowest flex items-center justify-center gap-space-md px-space-sm">
+<div class="flex flex-col items-center gap-1">
+<div class="w-7 h-9 rounded bg-surface-container-highest flex items-center justify-center text-outline font-label-sm text-[9px]">4:3</div>
+<span class="font-label-sm text-label-sm text-outline">原始</span>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[16px]">transform</span>
+<div class="flex flex-col items-center gap-1">
+<div class="w-6 h-10 rounded bg-primary-container/30 flex items-center justify-center text-primary font-label-sm text-[9px] shadow-sm">
+                295×413
+              </div>
+<span class="font-label-sm text-label-sm text-primary font-medium">目标证件</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+            直接缩放至 295×413 px，不进行人脸裁剪或留白，画面可能产生微量拉伸。
+          </p>
+</div>
+<!-- Card C: 格式转换 (Format) -->
+<div class="group flex flex-col bg-surface-container-low rounded-xl p-space-md transition-all duration-150 hover:bg-surface-container-high hover:shadow-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs text-tertiary">
+<span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">格式统一</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-container/30 px-space-xs py-0.5 rounded">JPG 输出</span>
+</div>
+<!-- Mini Before/After Format Graphic -->
+<div class="my-space-xs h-16 w-full rounded-lg bg-surface-container-lowest flex items-center justify-center gap-space-md px-space-sm">
+<div class="flex flex-col items-center gap-1">
+<div class="px-space-xs py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm">PNG / WEBP</div>
+<span class="font-label-sm text-label-sm text-outline">透明背景</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px]">arrow_right_alt</span>
+<div class="flex flex-col items-center gap-1">
+<div class="px-space-xs py-0.5 rounded bg-white text-surface-container-lowest font-label-sm text-label-sm font-bold shadow-sm">JPG 白底</div>
+<span class="font-label-sm text-label-sm text-tertiary">标准底色</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+            非 JPG 图片将转换为 JPG，透明背景将自动填充为纯白色底板。
+          </p>
+</div>
+</div>
+<!-- 3. Task Scope Preview (Pill Row) -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low/70 rounded-xl p-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">checklist</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">任务作业范围统计</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<!-- Item 1: Expected -->
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container-highest/80 font-label-sm text-label-sm text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="">预计调整:</span>
+<span class="font-bold text-primary">75 张</span>
+</div>
+<!-- Item 2: Skip Too Small -->
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container-highest/80 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<span class="">自动跳过 (过小):</span>
+<span class="font-medium text-secondary-fixed">6 张</span>
+</div>
+<!-- Item 3: Unreadable -->
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container-highest/80 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="">无法读取跳过:</span>
+<span class="font-medium text-error">5 张</span>
+</div>
+</div>
+</div>
+<!-- 4. Explicit Confirmation Checkbox -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<label class="group flex items-center gap-space-sm cursor-pointer select-none">
+<div class="relative flex items-center justify-center">
+<input checked="" class="peer sr-only" id="confirm-agreement" type="checkbox">
+<div class="w-5 h-5 rounded bg-surface-container-highest peer-checked:bg-primary-container transition-all flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">
+            我已知晓覆盖写入及拉伸调整规则，确认执行本次批量处理
+          </span>
+</label>
+</div>
+<!-- 5. Action Buttons -->
+<div class="flex items-center justify-between pt-space-md border-t border-outline-variant/20">
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-all duration-150" id="btn-cancel" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span class="">取消并返回清单</span>
+</button>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block">预估耗时: ~1.8 秒</span>
+<button class="flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-headline-sm text-headline-sm transition-all duration-150 shadow-lg shadow-primary-container/25 active:scale-[0.99]" id="btn-submit" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="">开始批量处理 (75 张)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Security & Performance Micro-footprint -->
+<div class="mt-space-md flex items-center gap-space-lg text-outline font-label-sm text-label-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">lock</span>
+<span class="">全部操作均在本地显存及内存完成，无外部网络传输</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">memory</span>
+<span class="">批处理线程: 8 并行通道</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const checkbox = document.getElementById('confirm-agreement');
+    const submitBtn = document.getElementById('btn-submit');
+    const cancelBtn = document.getElementById('btn-cancel');
+
+    if (checkbox && submitBtn) {
+      checkbox.addEventListener('change', function () {
+        if (!this.checked) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-40', 'cursor-not-allowed');
+          submitBtn.classList.remove('hover:bg-primary', 'shadow-lg');
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+          submitBtn.classList.add('hover:bg-primary', 'shadow-lg');
+        }
+      });
+    }
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', function () {
+        const link = document.querySelector('nav a[data-path="inspect-results"]');
+        if (link) link.click();
+      });
+    }
+
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function () {
+        if (checkbox && !checkbox.checked) return;
+        submitBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span>
+          <span>正在写入处理 (75 张)...</span>
+        `;
+        submitBtn.disabled = true;
+        setTimeout(() => {
+          const completeLink = document.querySelector('nav a[data-path="complete"]');
+          if (completeLink) completeLink.click();
+        }, 1200);
+      });
+    }
+  })();
+</script></main><footer class="w-full mt-auto py-space-sm px-space-lg bg-surface-container-lowest border-t border-outline-variant/20 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant"><div class="flex items-center gap-space-md"><span class="">GPU加速: 就绪 (Metal/Vulkan)</span><span class="">缓存占用: 18.4 MB</span></div><div class="flex items-center gap-space-md"><span class="">单机离线保密环境</span><span class="">ImageTransformer Desktop</span></div></footer></div>
+
+
+
+
+
+</body></html>

@@ -1,0 +1,18 @@
+import type { DraftRule } from "../lib/ui";
+import { formatName } from "../lib/ui";
+import type { ImageFormat, RuleStore } from "../lib/contracts";
+interface Props { draft:DraftRule; onChange:(v:DraftRule)=>void; disabled:boolean; store:RuleStore|null; selected:string; onSelect:(id:string)=>void; name:string; onName:(s:string)=>void; onSave:(update:boolean)=>void; onDelete:()=>void }
+export function RuleEditor(p:Props) {
+ const d=p.draft;const change=(v:Partial<DraftRule>)=>p.onChange({...d,...v});
+ return <fieldset className="rule-editor" disabled={p.disabled}>
+ <div className="section-title"><h2>检测规则</h2><span>大小、尺寸与格式同时满足才算通过</span></div>
+ <div className="rules-grid">
+ <section className="card"><h3>01 <span>文件大小</span></h3><div className="pair"><label>最小值 · KiB<input inputMode="decimal" placeholder="不限" value={d.min} onChange={e=>change({min:e.target.value})}/></label><span>—</span><label>最大值 · KiB<input inputMode="decimal" placeholder="不限" value={d.max} onChange={e=>change({max:e.target.value})}/></label></div><p className="hint">含边界，留空表示不限。1 KiB = 1024 B。</p></section>
+ <section className="card"><h3>02 <span>宽高要求</span></h3><label>检测模式<select value={d.mode} onChange={e=>change({mode:e.target.value as DraftRule["mode"]})}><option value="ratio">宽高比例</option><option value="exact">精确像素</option></select></label>
+ <label>常用规格<select aria-label="常用规格" value="custom" onChange={e=>{if(e.target.value==="inch")change({width:d.mode==="exact"?"295":"25",height:d.mode==="exact"?"413":"35"});if(e.target.value==="two")change({width:d.mode==="exact"?"413":"35",height:d.mode==="exact"?"579":"49"});if(e.target.value==="square")change({width:"1",height:"1"});}}><option value="custom">自定义 / 选择常用规格</option><option value="inch">一寸 · 25:35 / 295×413 px</option><option value="two">二寸 · 35:49 / 413×579 px</option>{d.mode==="ratio"&&<option value="square">正方形 · 1:1</option>}</select></label>
+ <div className="pair"><label>{d.mode==="ratio"?"宽比例":"宽 · px"}<input inputMode="numeric" value={d.width} onChange={e=>change({width:e.target.value})}/></label><span>:</span><label>{d.mode==="ratio"?"高比例":"高 · px"}<input inputMode="numeric" value={d.height} onChange={e=>change({height:e.target.value})}/></label></div><p className="hint">{d.mode==="ratio"?"仅在原图范围内缩小；宽≥295、高≥413，不交换横纵门槛。":"精确匹配宽高，可放大。证件照像素按 300 DPI 换算。"}</p></section>
+ <section className="card"><h3>03 <span>允许格式</span></h3><div className="formats">{(["jpeg","png","bmp"] as ImageFormat[]).map(f=><label className={"format "+(d.formats.includes(f)?"chosen":"")} key={f}><input type="checkbox" checked={d.formats.includes(f)} onChange={e=>change({formats:e.target.checked?[...d.formats,f]:d.formats.filter(v=>v!==f)})}/><strong>{formatName[f]}</strong>{d.formats.includes(f)&&<small>{d.formats.indexOf(f)+1}</small>}</label>)}</div><p className="hint">按勾选顺序排列。需转换时默认使用第一个格式；已被允许的格式保持不变。</p></section>
+ </div>
+ <section className="card saved"><div><h3>保存的规则</h3><p className="hint">只保存规则，不保存图片或检测历史。</p></div><label>选择规则<select value={p.selected} onChange={e=>p.onSelect(e.target.value)}><option value="">当前自定义规则</option>{p.store?.rules.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label><label>规则名称<input maxLength={64} value={p.name} placeholder="例如：报名照片" onChange={e=>p.onName(e.target.value)}/></label><div className="actions"><button type="button" onClick={()=>p.onSave(false)} disabled={!p.store}>另存新规则</button><button type="button" onClick={()=>p.onSave(true)} disabled={!p.selected||!p.store}>更新</button><button className="text-danger" type="button" onClick={p.onDelete} disabled={!p.selected||!p.store}>删除</button></div></section>
+ </fieldset>;
+}

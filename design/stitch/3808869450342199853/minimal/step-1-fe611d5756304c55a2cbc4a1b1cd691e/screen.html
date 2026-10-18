@@ -1,0 +1,330 @@
+<!DOCTYPE html><html class="dark" lang="zh-CN" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>ImageTransformer</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "secondary-fixed-dim": "#b4c5ff",
+        "primary": "#c3c0ff",
+        "on-secondary-fixed-variant": "#003ea8",
+        "outline": "#918fa1",
+        "on-error-container": "#ffdad6",
+        "primary-fixed": "#e2dfff",
+        "tertiary": "#4edea3",
+        "surface-container-lowest": "#060e20",
+        "on-surface": "#dae2fd",
+        "on-tertiary-fixed": "#002113",
+        "error-container": "#93000a",
+        "on-tertiary-container": "#67f4b7",
+        "surface-bright": "#31394d",
+        "on-tertiary": "#003824",
+        "surface-container-highest": "#2d3449",
+        "inverse-surface": "#dae2fd",
+        "on-primary-fixed": "#0f0069",
+        "on-secondary": "#002a78",
+        "primary-container": "#4f46e5",
+        "on-tertiary-fixed-variant": "#005236",
+        "on-secondary-container": "#cdd7ff",
+        "surface-container-low": "#131b2e",
+        "inverse-on-surface": "#283044",
+        "background": "#0b1326",
+        "outline-variant": "#464555",
+        "on-primary": "#1d00a5",
+        "on-background": "#dae2fd",
+        "surface": "#0b1326",
+        "on-surface-variant": "#c7c4d8",
+        "surface-container": "#171f33",
+        "on-primary-fixed-variant": "#3323cc",
+        "surface-dim": "#0b1326",
+        "on-primary-container": "#dad7ff",
+        "primary-fixed-dim": "#c3c0ff",
+        "tertiary-fixed-dim": "#4edea3",
+        "tertiary-fixed": "#6ffbbe",
+        "secondary-container": "#0053db",
+        "surface-container-high": "#222a3d",
+        "on-secondary-fixed": "#00174b",
+        "surface-variant": "#2d3449",
+        "secondary": "#b4c5ff",
+        "secondary-fixed": "#dbe1ff",
+        "surface-tint": "#c3c0ff",
+        "tertiary-container": "#006e4b",
+        "on-error": "#690005",
+        "inverse-primary": "#4d44e3",
+        "error": "#ffb4ab"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.125rem",
+        "lg": "0.25rem",
+        "xl": "0.5rem",
+        "full": "0.75rem"
+      },
+      "spacing": {
+        "space-md": "0.75rem",
+        "margin": "1rem",
+        "gutter-compact": "0.5rem",
+        "gutter": "0.75rem",
+        "space-xl": "1.5rem",
+        "space-sm": "0.5rem",
+        "space-lg": "1rem",
+        "margin-window": "0.5rem",
+        "space-xs": "0.25rem"
+      },
+      "fontFamily": {
+        "headline-sm": ["Geist"],
+        "body-md": ["Geist"],
+        "headline-xl": ["Geist"],
+        "label-sm": ["JetBrains Mono"],
+        "headline-lg": ["Geist"],
+        "body-lg": ["Geist"],
+        "body-sm": ["Geist"],
+        "label-md": ["JetBrains Mono"]
+      },
+      "fontSize": {
+        "headline-sm": ["1rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+        "body-md": ["0.875rem", {"lineHeight": "1.375rem", "letterSpacing": "0em", "fontWeight": "400"}],
+        "headline-xl": ["1.75rem", {"lineHeight": "2.25rem", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+        "label-sm": ["0.6875rem", {"lineHeight": "0.875rem", "letterSpacing": "0.03em", "fontWeight": "500"}],
+        "headline-lg": ["1.25rem", {"lineHeight": "1.75rem", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+        "body-lg": ["0.9375rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+        "body-sm": ["0.8125rem", {"lineHeight": "1.25rem", "letterSpacing": "0em", "fontWeight": "400"}],
+        "label-md": ["0.75rem", {"lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500"}]
+      }
+    }
+  }
+}</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><div class="min-h-screen flex flex-col p-margin-window bg-surface-container-lowest"><header class="fixed top-margin-window left-margin-window right-margin-window z-50 bg-surface/90 backdrop-blur-xl border border-outline-variant/30 rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.36)]"><div class="h-14 px-space-lg flex items-center justify-between select-none"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-xs"><button aria-label="关闭窗口" class="w-3 h-3 rounded-full bg-error/80 hover:bg-error transition-colors flex items-center justify-center group"><span class="material-symbols-outlined text-[9px] text-on-error opacity-0 group-hover:opacity-100">close</span></button><button aria-label="最小化窗口" class="w-3 h-3 rounded-full bg-outline-variant hover:bg-outline transition-colors flex items-center justify-center group"><span class="material-symbols-outlined text-[9px] text-surface opacity-0 group-hover:opacity-100">remove</span></button><button aria-label="最大化窗口" class="w-3 h-3 rounded-full bg-tertiary-container hover:bg-tertiary transition-colors flex items-center justify-center group"><span class="material-symbols-outlined text-[8px] text-on-tertiary opacity-0 group-hover:opacity-100">fullscreen</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><span class="material-symbols-outlined text-primary text-[20px]">tune</span><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">ImageTransformer</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant">v2.4 Engine</span></div></div><nav class="hidden md:flex items-center gap-space-xs p-1 bg-surface-container-low rounded-xl border border-outline-variant/30" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"><a aria-current="page" class="px-space-md py-1.5 transition-colors bg-primary-container text-on-primary-container font-headline-sm rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]" data-path="import-rules" href="#">1. 导入与规则</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><a class="px-space-md py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="inspect-results" href="#">2. 检查结果</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><a class="px-space-md py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="confirm-process" href="#">3. 确认与处理</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><a class="px-space-md py-1.5 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="complete" href="#">4. 完成</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container-high/60 p-1 rounded-lg border border-outline-variant/30 text-xs" role="radiogroup" aria-label="主题切换">
+  <button class="flex items-center gap-1 px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface transition-colors">
+    <span class="material-symbols-outlined text-[16px] text-outline">light_mode</span>
+    <span class="">浅色</span>
+  </button>
+  <button class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-bright text-on-surface shadow-xs font-medium transition-colors">
+    <span class="material-symbols-outlined text-[16px] text-primary">dark_mode</span>
+    <span class="">深色</span>
+  </button>
+</div></div></div></header><main class="flex-1 w-full pt-14 bg-surface-container-lowest flex flex-col"><div class="flex flex-col w-full">
+<div class="w-full max-w-4xl mx-auto px-space-md py-space-xl flex flex-col gap-space-xl">
+<!-- Step Header -->
+<header class="text-center flex flex-col items-center gap-space-xs">
+<div class="inline-flex items-center gap-space-xs px-space-md py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm mb-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+        步骤 01 / 04
+      </div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">选择待处理图片与规格要求</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">支持图片、文件夹或 ZIP 压缩包，自动识别格式与尺寸并在本地完成检测</p>
+</header>
+<!-- Main Dropzone Container -->
+<section class="relative group">
+<div class="relative rounded-2xl bg-surface-container/60 hover:bg-surface-container transition-all duration-200 p-space-xl text-center flex flex-col items-center justify-center gap-space-md shadow-xl overflow-hidden cursor-pointer" id="dropzone">
+<!-- Ambient Radial Glow -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-32 bg-primary-container/15 blur-3xl pointer-events-none rounded-full"></div>
+<div class="relative w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-105 transition-transform duration-200 shadow-md">
+<span class="material-symbols-outlined text-[32px]">cloud_upload</span>
+</div>
+<div class="relative flex flex-col items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium">拖拽文件夹、ZIP 压缩包或图片至此</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">支持批量递归遍历子目录中的 JPG、PNG、WEBP、TIFF 等主流格式</span>
+</div>
+<div class="relative pt-space-xs flex items-center gap-space-sm">
+<button class="px-space-lg py-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-body-sm text-body-sm font-medium transition-colors flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">folder_open</span>
+            浏览文件夹
+          </button>
+<span class="font-label-sm text-label-sm text-outline">或</span>
+<button class="px-space-lg py-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-body-sm text-body-sm font-medium transition-colors flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">attach_file</span>
+            选择单文件 / ZIP
+          </button>
+</div>
+</div>
+<!-- Selected File Chip Indicator -->
+<div class="mt-space-md flex items-center justify-between px-space-lg py-space-sm rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">folder_zip</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">已选: 2026届考生照片.zip</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary">已解析</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">128 张图片 · 42.8 MB · 嵌套 3 层目录</span>
+</div>
+</div>
+<button class="font-body-sm text-body-sm text-primary hover:text-primary-fixed transition-colors flex-shrink-0 flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+          更换源
+        </button>
+</div>
+</section>
+<!-- Specifications Panel -->
+<section class="rounded-2xl bg-surface-container/70 p-space-xl flex flex-col gap-space-lg shadow-lg">
+<!-- Preset Dimension Chips -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">常用规格预设</label>
+<span class="font-label-sm text-label-sm text-outline">像素比例锁定开启</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm" id="preset-group">
+<!-- Active Chip -->
+<button class="preset-btn relative p-space-md rounded-xl bg-primary-container text-on-primary-container flex flex-col items-start gap-1 shadow-md transition-all text-left" data-preset="1-inch" type="button">
+<span class="font-headline-sm text-headline-sm font-semibold">一寸照</span>
+<span class="font-label-sm text-label-sm text-on-primary-container/80">295 × 413 px</span>
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-tertiary"></div>
+</button>
+<!-- Standard Chip -->
+<button class="preset-btn relative p-space-md rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface flex flex-col items-start gap-1 transition-all text-left" data-preset="2-inch" type="button">
+<span class="font-headline-sm text-headline-sm font-semibold">二寸照</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">413 × 579 px</span>
+</button>
+<!-- Standard Chip -->
+<button class="preset-btn relative p-space-md rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface flex flex-col items-start gap-1 transition-all text-left" data-preset="square" type="button">
+<span class="font-headline-sm text-headline-sm font-semibold">正方形 1:1</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">800 × 800 px</span>
+</button>
+<!-- Custom Chip -->
+<button class="preset-btn relative p-space-md rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface flex flex-col items-start gap-1 transition-all text-left" data-preset="custom" type="button">
+<span class="font-headline-sm text-headline-sm font-semibold">自定义尺寸</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">输入任意宽高</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg pt-space-xs">
+<!-- Target Size Scope -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">文件目标体积</label>
+<label class="flex items-center gap-space-xs cursor-pointer select-none">
+<input class="w-3.5 h-3.5 accent-primary rounded bg-surface-container-highest cursor-pointer" id="unlimited-size" type="checkbox">
+<span class="font-label-sm text-label-sm text-on-surface-variant">不限体积</span>
+</label>
+</div>
+<div class="flex items-center gap-space-sm p-space-xs rounded-xl bg-surface-container-low shadow-sm" id="size-inputs-wrapper">
+<div class="flex-1 flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface-container-high">
+<span class="font-label-sm text-label-sm text-outline select-none">最小</span>
+<input class="w-full bg-transparent font-label-md text-label-md text-on-surface focus:outline-none text-right" max="10240" min="1" type="number" value="20">
+<span class="font-label-sm text-label-sm text-on-surface-variant select-none">KB</span>
+</div>
+<span class="text-outline font-label-sm">~</span>
+<div class="flex-1 flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface-container-high">
+<span class="font-label-sm text-label-sm text-outline select-none">最大</span>
+<input class="w-full bg-transparent font-label-md text-label-md text-on-surface focus:outline-none text-right" max="10240" min="1" type="number" value="200">
+<span class="font-label-sm text-label-sm text-on-surface-variant select-none">KB</span>
+</div>
+</div>
+</div>
+<!-- Target Output Format Segmented Control -->
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">首选转换格式</label>
+<div class="grid grid-cols-3 gap-space-xs p-1 rounded-xl bg-surface-container-low" id="format-toggle">
+<button class="format-btn py-2 px-space-sm rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-medium text-center shadow-sm transition-colors flex items-center justify-center gap-1" data-format="jpg" type="button">
+<span class="">JPG</span>
+<span class="font-label-sm text-[10px] px-1 py-0.2 rounded bg-primary/20 text-primary">推荐</span>
+</button>
+<button class="format-btn py-2 px-space-sm rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium text-center transition-colors" data-format="png" type="button">
+<span class="">PNG</span>
+</button>
+<button class="format-btn py-2 px-space-sm rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium text-center transition-colors" data-format="bmp" type="button">
+<span class="">BMP</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Detail Rule Settings Quick Toggles -->
+<div class="pt-space-xs flex flex-wrap items-center gap-space-lg text-on-surface-variant font-label-sm text-label-sm">
+<label class="flex items-center gap-space-xs cursor-pointer select-none hover:text-on-surface transition-colors">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded bg-surface-container-highest cursor-pointer" type="checkbox">
+<span class="">严格保持宽高比（变形即标记警报）</span>
+</label>
+<label class="flex items-center gap-space-xs cursor-pointer select-none hover:text-on-surface transition-colors">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded bg-surface-container-highest cursor-pointer" type="checkbox">
+<span class="">智能居中智能裁剪适配</span>
+</label>
+<label class="flex items-center gap-space-xs cursor-pointer select-none hover:text-on-surface transition-colors">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded bg-surface-container-highest cursor-pointer" type="checkbox">
+<span class="">保留 EXIF 摄影参数</span>
+</label>
+</div>
+</section>
+<!-- Bottom Action Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs pb-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">verified_user</span>
+<span class="">提示: 检测仅做规则比对，不会修改任何源文件</span>
+</div>
+<div class="flex items-center gap-space-md w-full sm:w-auto justify-end">
+<button class="w-full sm:w-auto px-space-xl py-2.5 rounded-lg bg-primary-container hover:bg-inverse-primary text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center gap-space-sm shadow-lg shadow-primary-container/25 transition-all duration-150" type="button">
+<span class="">开始检查 (128 张)</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Preset Selection Toggle
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        presetBtns.forEach(b => {
+          b.className = 'preset-btn relative p-space-md rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface flex flex-col items-start gap-1 transition-all text-left';
+          const indicator = b.querySelector('.bg-tertiary');
+          if (indicator) indicator.remove();
+        });
+        btn.className = 'preset-btn relative p-space-md rounded-xl bg-primary-container text-on-primary-container flex flex-col items-start gap-1 shadow-md transition-all text-left';
+        const dot = document.createElement('div');
+        dot.className = 'absolute top-2 right-2 w-2 h-2 rounded-full bg-tertiary';
+        btn.appendChild(dot);
+      });
+    });
+
+    // Format Toggle
+    const formatBtns = document.querySelectorAll('.format-btn');
+    formatBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        formatBtns.forEach(b => {
+          b.className = 'format-btn py-2 px-space-sm rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium text-center transition-colors';
+          const badge = b.querySelector('.bg-primary\\/20');
+          if (badge) badge.remove();
+        });
+        btn.className = 'format-btn py-2 px-space-sm rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-medium text-center shadow-sm transition-colors flex items-center justify-center gap-1';
+      });
+    });
+
+    // Size Unlimited Checkbox
+    const unlimitedCheckbox = document.getElementById('unlimited-size');
+    const sizeWrapper = document.getElementById('size-inputs-wrapper');
+    if (unlimitedCheckbox && sizeWrapper) {
+      unlimitedCheckbox.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          sizeWrapper.classList.add('opacity-40', 'pointer-events-none');
+        } else {
+          sizeWrapper.classList.remove('opacity-40', 'pointer-events-none');
+        }
+      });
+    }
+
+    // Drag-and-drop simulated visual response
+    const dropzone = document.getElementById('dropzone');
+    if (dropzone) {
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('bg-surface-container-high', 'scale-[1.01]');
+        });
+      });
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('bg-surface-container-high', 'scale-[1.01]');
+        });
+      });
+    }
+  })();
+</script></main><footer class="w-full mt-auto py-space-sm px-space-lg bg-surface-container-lowest border-t border-outline-variant/20 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant"><div class="flex items-center gap-space-md"><span class="">GPU加速: 就绪 (Metal/Vulkan)</span><span class="">缓存占用: 18.4 MB</span></div><div class="flex items-center gap-space-md"><span class="">单机离线保密环境</span><span class="">ImageTransformer Desktop</span></div></footer></div>
+
+
+
+
+
+</body></html>
