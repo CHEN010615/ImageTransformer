@@ -62,6 +62,8 @@ export interface WorkspaceProps {
 const navLabels = ["导入与规则", "检查结果", "确认与处理", "完成"];
 export function Workspace(p: WorkspaceProps) {
   const { step, job, plan } = p;
+  const macos =
+    typeof navigator !== "undefined" && /Mac/.test(navigator.platform);
   const active = !!job && !job.canRelease;
   const counts = job?.processing;
   const settled = counts
@@ -73,39 +75,19 @@ export function Workspace(p: WorkspaceProps) {
       counts.partial
     : 0;
   return (
-    <div className={"app screen-" + step}>
+    <div
+      className={"app screen-" + step}
+      data-platform={macos ? "macos" : "windows"}
+    >
       <header className="window-header" data-tauri-drag-region>
         <div className="window-brand" data-tauri-drag-region>
-          <div className="window-controls">
-            <button
-              aria-label="关闭窗口"
-              className="window-close"
-              disabled={!p.native}
-              onClick={() => p.windowAction("close")}
-            >
-              <Icon name="close" />
-            </button>
-            <button
-              aria-label="最小化窗口"
-              className="window-minimize"
-              disabled={!p.native}
-              onClick={() => p.windowAction("minimize")}
-            >
-              <Icon name="remove" />
-            </button>
-            <button
-              aria-label="最大化或还原窗口"
-              className="window-maximize"
-              disabled={!p.native}
-              onClick={() => p.windowAction("maximize")}
-            >
-              <Icon name="fullscreen" />
-            </button>
-          </div>
+          {macos && (
+            <div className="native-window-controls" aria-hidden="true" />
+          )}
           <div className="brand" data-tauri-drag-region>
             <Icon name="tune" />
             <strong data-tauri-drag-region>ImageTransformer</strong>
-            <span className="engine-version mono">v0.1.1 Engine</span>
+            <span className="engine-version mono">v0.1.2 Engine</span>
           </div>
         </div>
         <nav className="header-steps" aria-label="操作步骤">
@@ -137,6 +119,53 @@ export function Workspace(p: WorkspaceProps) {
             </button>
           ))}
         </div>
+        {!macos && (
+          <div className="window-controls" aria-label="窗口控制">
+            <button
+              aria-label="最小化窗口"
+              disabled={!p.native}
+              onClick={() => p.windowAction("minimize")}
+            >
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 10 10"
+                aria-hidden="true"
+              >
+                <path d="M0 5h10" />
+              </svg>
+            </button>
+            <button
+              aria-label="最大化或还原窗口"
+              disabled={!p.native}
+              onClick={() => p.windowAction("maximize")}
+            >
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 10 10"
+                aria-hidden="true"
+              >
+                <rect x=".5" y=".5" width="9" height="9" />
+              </svg>
+            </button>
+            <button
+              className="window-close"
+              aria-label="关闭窗口"
+              disabled={!p.native}
+              onClick={() => p.windowAction("close")}
+            >
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 10 10"
+                aria-hidden="true"
+              >
+                <path d="m.5.5 9 9m0-9-9 9" />
+              </svg>
+            </button>
+          </div>
+        )}
       </header>
       <main>
         <div className="page-content">
@@ -165,10 +194,6 @@ export function Workspace(p: WorkspaceProps) {
           {step === 0 && (
             <>
               <header className="import-heading">
-                <span className="step-pill mono">
-                  <i />
-                  步骤 01 / 04
-                </span>
                 <h1>选择待处理图片与规格要求</h1>
                 <p>
                   支持图片、文件夹或 ZIP

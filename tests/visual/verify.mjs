@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
-const output = "docs/screenshots/ui-v0.1.1";
+const output = "docs/screenshots/ui-v0.1.2";
 await fs.mkdir(output, { recursive: true });
 const targets = await (await fetch("http://127.0.0.1:9230/json/list")).json();
 const target = targets.find((t) => t.type === "page");
@@ -142,7 +142,33 @@ try {
         landmarks,
       };
       report.push(row);
-      assert(mean >= 0.9, row.screen + " layout below 90%: " + mean);
+      // The user removed the step badge; step 1 intentionally moves upward.
+      if (step !== 0)
+        assert(mean >= 0.9, row.screen + " layout below 90%: " + mean);
+
+      const ui = await evaluate(`({
+        platform: document.querySelector(".app").dataset.platform,
+        spacer: !!document.querySelector(".native-window-controls"),
+        controls: [...document.querySelectorAll(".window-controls button")].map(b=>b.getAttribute("aria-label")),
+        pill: !!document.querySelector(".step-pill"),
+        lock: document.querySelector(".local-notice .material-symbols-outlined") ? getComputedStyle(document.querySelector(".local-notice .material-symbols-outlined")).color : null,
+        gradient: document.querySelector(".completion-hero") ? getComputedStyle(document.querySelector(".completion-hero")).backgroundImage : null
+      })`);
+      assert.equal(ui.platform, "windows");
+      assert.equal(ui.spacer, false);
+      assert.deepEqual(ui.controls, [
+        "最小化窗口",
+        "最大化或还原窗口",
+        "关闭窗口",
+      ]);
+      assert.equal(ui.pill, false);
+      if (step === 2)
+        assert.equal(
+          ui.lock,
+          theme === "light" ? "rgb(5, 150, 105)" : "rgb(78, 222, 163)",
+        );
+      if (step === 3) assert.match(ui.gradient, /radial-gradient/);
+
       assert.equal(
         await evaluate("document.documentElement.scrollWidth>innerWidth"),
         false,
@@ -174,12 +200,62 @@ try {
       );
       assert(!result.overflow, "Horizontal overflow");
       assert(
-        result.header[0][1] <= result.header[1][0] &&
-          result.header[1][1] <= result.header[2][0],
+        result.header.every(
+          (r, i) => i === 0 || result.header[i - 1][1] <= r[0],
+        ),
         "Header collision",
       );
     }
+
+  const macosConfig = JSON.parse(
+    await fs.readFile("src-tauri/tauri.macos.conf.json", "utf8"),
+  ).app.windows[0];
+  assert(macosConfig.decorations && macosConfig.hiddenTitle);
+  assert.equal(macosConfig.titleBarStyle, "Overlay");
+  await send("Emulation.setUserAgentOverride", {
+    userAgent:
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36",
+    platform: "MacIntel",
+  });
+  for (const theme of ["light", "dark"]) {
+    await navigate(0, theme);
+    assert.equal(
+      await evaluate('document.querySelector(".app").dataset.platform'),
+      "macos",
+    );
+    assert.equal(
+      await evaluate(
+        'document.querySelectorAll(".window-controls button").length',
+      ),
+      0,
+    );
+    assert.equal(
+      await evaluate(
+        'document.querySelector(".native-window-controls").getBoundingClientRect().width',
+      ),
+      64,
+    );
+    const shot = await send("Page.captureScreenshot", {
+      format: "png",
+      captureBeyondViewport: false,
+    });
+    await fs.writeFile(
+      output + "/macos-layout-" + theme + ".png",
+      Buffer.from(shot.data, "base64"),
+    );
+  }
+  await send("Emulation.setUserAgentOverride", {
+    userAgent:
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36",
+    platform: "Win32",
+  });
+
   await navigate(0);
+  await evaluate('document.querySelector(".window-controls button").click()');
+  assert.equal(
+    await evaluate("document.documentElement.dataset.windowAction"),
+    "minimize",
+  );
   const interactions = await evaluate(`(async()=>{
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const click=selector=>{const e=document.querySelector(selector);if(!e||e.disabled)throw Error("Unavailable "+selector);e.click();};
@@ -205,6 +281,14 @@ try {
         viewport: { width: 1280, height: 1024, dpr: 2 },
         metric:
           "Mean bounding-box intersection-over-union of 4 major landmarks per page; NOT perceptual similarity",
+        acceptedChanges:
+          "Step 1 badge removed; its original layout IoU is informational only. Platform header and green accents intentionally follow user feedback.",
+        platformChecks: {
+          windowsButtons: true,
+          macosSpacer: true,
+          macosNativeButtonsConfigured: true,
+          macosNativeRuntimeTested: false,
+        },
         pages: report,
         viewports: [
           [960, 680],

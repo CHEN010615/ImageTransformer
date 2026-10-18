@@ -4,7 +4,7 @@ Windows 10 及以上 x64 的本地图片批量检测与处理工具。使用 Rus
 
 ## 使用
 
-安装包：[ImageTransformer 0.1.1 x64](Z:/project/ImageTransformer/release/ImageTransformer_0.1.1_x64-setup.exe)（约 209.43 MiB，包含 WebView2 离线安装组件）。
+安装包：[ImageTransformer 0.1.2 x64](Z:/project/ImageTransformer/release/ImageTransformer_0.1.2_x64-setup.exe)（约 209.43 MiB，包含 WebView2 离线安装组件）。
 
 1. 选择或拖入一张图片、目录或普通 ZIP。
 2. 设置大小范围、宽高比例 / 精确像素、允许格式；可保存规则。
@@ -21,7 +21,7 @@ Windows 10 及以上 x64 的本地图片批量检测与处理工具。使用 Rus
 
 ## UI 还原
 
-深浅两套共 8 页已按用户指定的 Stitch 稿重做。验收允许既定功能、文案和真实数据差异；主要区域布局 IoU 为 99.76%～100%，该指标不代表整体视觉相似度。
+深浅两套共 8 页以用户指定的 Stitch 稿为基础。v0.1.2 按最新反馈调整平台顶部栏、移除导入页步骤标签、增强暗色完成卡片绿色渐变，并将确认页锁图标改为原稿绿色。验收允许既定功能、文案和真实数据差异；旧版布局指标保留在历史报告中，不代替本次视觉检查。
 
 [八页并排 / 叠加对照](Z:/project/ImageTransformer/docs/ui-comparison.html) · [视觉及真实桌面验收记录](Z:/project/ImageTransformer/docs/ui-restoration.md)
 
@@ -31,7 +31,7 @@ Windows 10 及以上 x64 的本地图片批量检测与处理工具。使用 Rus
 
 为控制资源：单图不超过 128 MiB / 2400 万像素；ZIP 最多 10000 条、单条展开不超过 128 MiB、累计展开不超过 2 GiB；每批最多 20000 张图片。超限会说明原因。
 
-安装包未进行代码签名。本轮在 Windows 10 专业版 22H2 x64（19045）验证了生成的应用；未执行安装/卸载回归和 Windows 11 实机验证。并发外部修改、断电及不同介质专项测试按约定暂不开展。
+安装包未进行代码签名。此前在 Windows 10 专业版 22H2 x64（19045）验证了 v0.1.1 生成的应用；v0.1.2 的前端、截图及打包验证见验收记录。未执行安装/卸载回归和 Windows 11 实机验证。并发外部修改、断电及不同介质专项测试按约定暂不开展。
 
 ## 开发
 
@@ -72,4 +72,4 @@ cargo run --manifest-path src-tauri/Cargo.toml --example generate_samples -- .wo
 
 [需求定稿](Z:/project/ImageTransformer/docs/requirements.md) · [实施计划](Z:/project/ImageTransformer/docs/implementation-plan.md) · [实测报告](Z:/project/ImageTransformer/docs/validation.md) · [开发记录](Z:/project/ImageTransformer/docs/development-log.md)
 
-![处理完成页](Z:/project/ImageTransformer/docs/screenshots/ui-v0.1.1/native-4-dark.png)
+![处理完成页（v0.1.2 测试数据截图）](Z:/project/ImageTransformer/docs/screenshots/ui-v0.1.2/dark-4.png)

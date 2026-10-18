@@ -287,7 +287,9 @@ function Preview() {
       cancel={noop}
       reset={() => setStep(0)}
       resetRule={noop}
-      windowAction={noop}
+      windowAction={(action) => {
+        document.documentElement.dataset.windowAction = action;
+      }}
     />
   );
 }
