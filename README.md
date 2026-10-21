@@ -18,9 +18,24 @@
 
 ## 安装
 
-使用 [ImageTransformer v0.1.2 Windows x64 安装包](release/ImageTransformer_0.1.2_x64-setup.exe)，按安装向导完成安装后启动。
+使用 [ImageTransformer v0.1.2 Windows x64 小体积安装包](release/ImageTransformer_0.1.2_x64-online-setup.exe)，按安装向导完成安装后启动。更新前请退出旧版。
 
-安装包约 209 MiB，包含 WebView2 离线安装组件；更新前请退出旧版。安装包保存在本地 release 目录，未纳入 Git，克隆源码后需自行构建或另行获取安装包。
+安装包采用 WebView2 按需下载方式（downloadBootstrapper），不再内置完整的离线运行时安装器：
+
+- 电脑已安装 WebView2 Runtime：直接复用已有运行时。
+- 电脑未安装 WebView2 Runtime：安装过程中联网从微软下载安装；下载或运行时安装失败时，会提示并中止安装。
+- 图片检测与处理仍在本机完成，不上传图片。联网需求仅涉及缺失运行时的安装。
+
+同为 v0.1.2、Windows x64 NSIS 安装包，2026-10-22 实测：
+
+| 安装方式 | 文件大小 | 本地安装包 |
+| --- | ---: | --- |
+| 原离线包（offlineInstaller） | 209.43 MiB（219,599,510 字节） | [离线包](release/ImageTransformer_0.1.2_x64-setup.exe) |
+| 按需下载包（downloadBootstrapper） | **2.54 MiB（2,659,675 字节）** | [小体积安装包](release/ImageTransformer_0.1.2_x64-online-setup.exe) |
+
+安装包减少 **206.89 MiB，约 98.79%**。原离线包保留，适合未预装运行时且不能联网的环境。此处比较的是安装包体积，不代表运行时内存或安装后的磁盘占用同比减少。
+
+安装包保存在本地 release 目录，未纳入 Git；克隆源码后需自行构建或另行获取安装包。
 
 ## 四步使用
 
@@ -83,7 +98,7 @@
 - ZIP：最多 10000 条目，单条展开不超过 128 MiB，累计展开不超过 2 GiB。
 - 超出限制时会说明原因，不继续处理该项。
 
-目标平台为 Windows 10 及以上 x64。v0.1.1 已在 Windows 10 专业版 22H2 x64 验证真实应用流程；v0.1.2 已通过前端测试、界面截图检查和 Windows 打包。安装包未签名，安装 / 卸载及 Windows 11 实机尚未验证。macOS 仅配置了原生标题栏和界面布局分支，尚未实机验证，也未提供 Mac 安装包。
+目标平台为 Windows 10 及以上 x64。v0.1.1 已在 Windows 10 专业版 22H2 x64 验证真实应用流程；v0.1.2 已通过前端测试、界面截图检查和 Windows 打包；本分支的按需下载包另完成生产构建、NSIS 策略核对和体积测量，尚未在缺少 WebView2 的环境实测安装。安装包未签名，安装 / 卸载及 Windows 11 实机尚未验证。macOS 仅配置了原生标题栏和界面布局分支，尚未实机验证，也未提供 Mac 安装包。
 
 详细结果见 [实测报告](docs/validation.md) 与 [界面验收记录](docs/ui-restoration.md)。
 

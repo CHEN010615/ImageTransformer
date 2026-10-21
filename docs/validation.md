@@ -74,3 +74,22 @@
 
 
 v0.1.2 交付：Windows x64 NSIS 构建成功；安装包 release/ImageTransformer_0.1.2_x64-setup.exe，219599510 字节。SHA-256：a00aad9657696606e046f596213d26a1cfac9dec9d26abdcf30654c915a0e4d9。旧版安装包及运行实例均保留；用户退出旧版后再安装新版。本轮未执行安装 / 卸载及新 EXE 原生窗口按钮实机回归，macOS 仅验证布局分支及配置。
+
+
+## v0.1.2 WebView2 按需下载安装包（2026-10-22）
+
+分支：build/webview2-download-bootstrapper。仅将 src-tauri/tauri.conf.json 的 webviewInstallMode.type 从 offlineInstaller 改为 downloadBootstrapper，silent 保持 true；版本号、界面和图片处理业务代码不变。
+
+集中验证：
+
+- pnpm tauri build --target x86_64-pc-windows-msvc 成功；包括 TypeScript 检查、Vite 生产构建、Rust release 编译和 NSIS 打包。
+- 生成的 NSIS 脚本确认 INSTALLWEBVIEW2MODE 为 downloadBootstrapper，WEBVIEW2BOOTSTRAPPERPATH 和 WEBVIEW2INSTALLERPATH 均为空。WebView2 安装段先查询 HKLM / HKCU 已安装运行时；缺失时从微软下载引导程序，下载或运行时安装失败时中止。
+- 原离线包哈希与原交付记录一致，未覆盖。新包另存为 release/ImageTransformer_0.1.2_x64-online-setup.exe。
+- 未修改业务代码，因此未重复运行前端单元测试、Rust 图片处理测试或截图回归。未执行安装 / 卸载，也未在缺少 WebView2 的干净环境中实测下载、离线失败或权限限制场景；静态脚本核对不等同于这些安装测试通过。安装包仍未签名。
+
+| 包 | 字节 | MiB | SHA-256 |
+| --- | ---: | ---: | --- |
+| 原 offlineInstaller | 219599510 | 209.43 | a00aad9657696606e046f596213d26a1cfac9dec9d26abdcf30654c915a0e4d9 |
+| 新 downloadBootstrapper | 2659675 | 2.54 | d4f55c9f59276283ccfc0cf1fc46cdf85cc53a89941d7df8b720e2e63aa00a84 |
+
+减少 216939835 字节，即 206.89 MiB / 98.79%。此处仅比较安装包文件大小，没有重新测量应用运行内存或安装后占用。构建输出名称仍为 ImageTransformer_0.1.2_x64-setup.exe，交付副本增加 online 标识以保留旧包。安装包不进入 Git 历史。

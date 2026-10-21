@@ -116,3 +116,11 @@
 - 四项组成一个修改批次，完成后集中运行前端测试、构建、深浅截图及两种平台布局检查；生成新的 Windows 安装包。macOS 原生按钮仍需 Mac 实机验收。
 
 阶段 8 已完成：四项修正、前端回归、深浅截图与平台布局检查、Windows x64 安装包构建通过。Mac 原生按钮仍待实机验证。
+
+## 阶段 9：WebView2 安装包精简（2026-10-22）
+
+- 分支 build/webview2-download-bootstrapper，仅将 offlineInstaller 改为 downloadBootstrapper，保留版本号和业务代码。
+- 保留原离线安装包；配置修改完成后集中执行 Windows x64 构建，核对生成的 NSIS 安装策略并测量新旧包体积、SHA-256。
+- 更新 README 的下载路径、实际体积及缺少 WebView2 时需要联网的说明，提交并推送新分支。
+
+阶段 9 已完成：Windows x64 生产构建、生成安装策略核对和体积测量通过；安装包由 209.43 MiB 降至 2.54 MiB，减少 98.79%。README 已同步；原离线包保留。缺少 WebView2 环境的联网安装及安装 / 卸载未实测。
